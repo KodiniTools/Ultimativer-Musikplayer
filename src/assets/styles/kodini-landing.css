@@ -118,15 +118,14 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
   color: var(--ds-text);
 }
 
-/* Bildrahmen 1120 × 630: nie breiter als 800 px, Platz über width/height + aspect-ratio reserviert */
+/* Hero-Bild 1120 × 630: nie breiter als 800 px, Platz über width/height + aspect-ratio reserviert.
+   Das Motiv ist freigestellt (transparenter Hintergrund), darum ohne Rahmen, Fläche und Schatten. */
 .landing-page .hero-media {
   max-width: 800px;
   margin: 0;
-  border: var(--ds-border-width) solid var(--ds-border-strong);
-  border-radius: var(--ds-radius-lg);
-  background: var(--ds-surface-2);
-  box-shadow: var(--ds-shadow-overlay);
-  overflow: hidden;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .landing-page .hero-image {
@@ -304,10 +303,6 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
 @media (max-width: 480px) {
   .landing-page .hero-subtitle {
     font-size: var(--ds-text-md);
-  }
-
-  .landing-page .hero-media {
-    border-radius: var(--ds-radius-md);
   }
 
   .landing-page .btn-hero {
