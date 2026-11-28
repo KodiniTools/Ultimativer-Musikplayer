@@ -115,6 +115,9 @@ describe('Landingpage: Maße wie im Normalizer', () => {
     expect(rule('.landing-page .hero-title')).toContain('font-size: var(--ds-text-display)')
     expect(rule('.landing-page .hero-media')).toContain('max-width: 800px')
     expect(rule('.landing-page .hero-image')).toContain('aspect-ratio: 1120 / 630')
+    expect(rule('.landing-page .hero-media')).toMatch(
+      /border: 0;\s*background: transparent;\s*box-shadow: none;/
+    )
   })
 
   it('Unterzeile in --ds-heading-accent (cyan)', () => {
