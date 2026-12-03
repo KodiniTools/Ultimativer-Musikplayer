@@ -6,7 +6,7 @@
 /* ---------- Titel wie im Equalizer: ohne Karte, zweifarbig, Untertitel ---------- */
 .kodini-player-page--app .app .app__header {
   grid-template-columns: auto minmax(0, 1fr);
-  padding-inline: 0;
+  padding: 0;
   border: 0;
   background: none;
 }
@@ -33,11 +33,6 @@
 
 .kodini-player-page--app .app__title-accent {
   color: var(--ds-title-blue);
-}
-
-.kodini-player-page--app .app__tagline {
-  color: var(--ds-heading-accent);
-  font-size: var(--ds-text-lg);
 }
 
 /* ---------- Konsole: Visualizer, Uploader, Equalizer ---------- */
@@ -247,6 +242,15 @@
     min-height: 100%;
     max-height: none;
   }
+  /* Bei zugeklapptem Equalizer passt die Seite in den Viewport: Der Visualizer gibt
+     Höhe ab, bis Navigation, Titel, Bühne und Player-Leiste zusammen hineinpassen. */
+  .kodini-player-page--app .app {
+    padding-bottom: var(--ds-player-reserve);
+  }
+
+  .kodini-player-page--app .stage .stage__viz .visualizer {
+    max-height: max(calc(var(--ds-space-16) * 3), calc(100dvh - var(--ds-stage-reserve)));
+  }
 }
 
 /* ---------- Player-Leiste: dunkle Konsole ---------- */
@@ -345,10 +349,6 @@
 @media (max-width: 480px) {
   .kodini-player-page--app .app__header #main-title {
     font-size: var(--ds-text-2xl);
-  }
-
-  .kodini-player-page--app .app__tagline {
-    font-size: var(--ds-text-md);
   }
 
   .kodini-player-page--app .stage {

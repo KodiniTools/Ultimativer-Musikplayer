@@ -17,15 +17,13 @@ describe('AppHeader', () => {
     expect(wrapper.get('h1').text()).toBe('Ultimativer Musikplayer')
   })
 
-  it('zeigt im Header Titel und Untertitel, das Logo gehört in die globale Navigation', () => {
+  it('zeigt im Header nur den Titel, ohne Untertitel und Logo', () => {
     const wrapper = mount(AppHeader, { global: { plugins: [i18n] } })
     expect(wrapper.find('.brand__logo').exists()).toBe(false)
     expect(wrapper.find('.brand i').exists()).toBe(false)
-    expect(wrapper.get('.brand').element.children).toHaveLength(2)
+    expect(wrapper.find('.app__tagline').exists()).toBe(false)
+    expect(wrapper.get('.brand').element.children).toHaveLength(1)
     expect(wrapper.get('.brand > h1').attributes('id')).toBe('main-title')
-    expect(wrapper.get('.brand > .app__tagline').text()).toBe(
-      'Kostenloser MP3-Player mit Visualizer, Playlist und Equalizer'
-    )
   })
 
   it('setzt den Titel zweifarbig wie im Equalizer', () => {
