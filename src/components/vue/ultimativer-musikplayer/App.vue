@@ -25,7 +25,6 @@
         @playlist-cleared="handlePlaylistCleared"
       />
 
-      <ToolCards />
 
       <audio ref="audioElementRef" style="display: none"></audio>
     </main>
@@ -84,7 +83,6 @@
   import VisualizerControls from './VisualizerControls.vue'
   import PlayerBar from './PlayerBar.vue'
   import Playlist from './Playlist.vue'
-  import ToolCards from './ToolCards.vue'
   import ToastContainer from './ToastContainer.vue'
   import ShortcutsHelp from './ShortcutsHelp.vue'
   import EqualizerControls from './EqualizerControls.vue'

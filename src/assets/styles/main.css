@@ -177,10 +177,6 @@ h1 {
   gap: var(--ds-gap);
 }
 
-.app__main > .tool-cards {
-  grid-column: 1 / -1;
-}
-
 /* ===============
    Panel
    =============== */
@@ -728,95 +724,6 @@ h1 {
 }
 
 /* ===============
-   Tool-Karten
-   =============== */
-.tool-cards {
-  margin-top: var(--ds-space-4);
-}
-
-.tool-cards__title {
-  margin: 0 0 var(--ds-space-3);
-  font-size: var(--ds-text-lg);
-  font-weight: var(--ds-weight-semibold);
-  color: var(--ds-text);
-}
-
-.tool-cards__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ds-space-3);
-}
-
-.tool-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  column-gap: var(--ds-space-3);
-  row-gap: var(--ds-space-1);
-  padding: var(--ds-space-4);
-  background: var(--ds-surface-1);
-  border: var(--ds-border-width) solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-  color: var(--ds-text);
-  text-align: left;
-  text-decoration: none;
-  transition: border-color var(--ds-duration) var(--ds-ease);
-}
-
-.tool-card:hover {
-  border-color: var(--ds-accent);
-}
-
-.tool-card__icon {
-  grid-row: span 3;
-}
-
-.tool-card__icon {
-  width: var(--ds-space-10);
-  height: var(--ds-space-10);
-  display: grid;
-  place-items: center;
-  border: var(--ds-border-width) solid var(--ds-border);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-2);
-  color: var(--ds-accent);
-  font-size: var(--ds-icon-md);
-}
-
-.tool-card__name {
-  margin: 0;
-  font-size: var(--ds-text-lg);
-  font-weight: var(--ds-weight-semibold);
-  color: var(--ds-text);
-}
-
-.tool-card__desc {
-  flex-grow: 1;
-  margin: 0;
-  font-size: var(--ds-text-sm);
-  color: var(--ds-text-2);
-}
-
-.tool-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  margin-top: var(--ds-space-1);
-  font-size: var(--ds-text-md);
-  font-weight: var(--ds-weight-medium);
-  color: var(--ds-link);
-  transition: color var(--ds-duration) var(--ds-ease);
-}
-
-.tool-card__cta i {
-  font-size: var(--ds-text-xs);
-}
-
-.tool-card:hover .tool-card__cta {
-  color: var(--ds-accent);
-}
-
-/* ===============
    Hilfsklassen
    =============== */
 .hidden {
@@ -1091,34 +998,6 @@ body
 
   .playlist-panel {
     max-height: 320px;
-  }
-
-  .tool-cards {
-    padding: var(--ds-space-4);
-  }
-
-  .tool-cards__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ds-space-2);
-  }
-
-  /* Icon links über beide Zeilen, Titel und Beschreibung gestapelt */
-  .tool-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    column-gap: var(--ds-space-3);
-    row-gap: 0;
-    padding: var(--ds-space-3);
-    text-align: left;
-  }
-
-  .tool-card__icon {
-    grid-row: span 2;
-  }
-
-  .tool-card__cta {
-    display: none;
   }
 
   .player-bar {

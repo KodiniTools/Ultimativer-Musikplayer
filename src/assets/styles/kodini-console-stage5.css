@@ -174,15 +174,79 @@
   background: var(--ds-knob-gold-hover);
 }
 
-/* ---------- Wiedergabeliste: helle Karte mit größerem Radius ---------- */
-.kodini-player-page--app .playlist-panel,
-.kodini-player-page--app .tool-card {
-  border-radius: var(--ds-radius-xl);
-  box-shadow: var(--ds-card-shadow);
+/* ---------- Wiedergabeliste: zweite Konsole neben der Bühne ---------- */
+.kodini-player-page--app .playlist-panel {
+  border-color: var(--ds-console-border);
+  border-radius: var(--ds-radius-console);
+  background: var(--ds-console-bg);
+  box-shadow: var(--ds-console-shadow);
+  color: var(--ds-console-text);
 }
 
 .kodini-player-page--app .playlist-panel .panel__header {
   background: none;
+}
+
+.kodini-player-page--app .playlist-panel .playlist-count-badge {
+  border-color: var(--ds-console-btn-border-hover);
+  background: none;
+  color: var(--ds-console-gold);
+}
+
+.kodini-player-page--app .playlist-panel .playlist-search__input {
+  border-color: var(--ds-console-btn-border);
+  background: var(--ds-console-btn);
+  box-shadow: var(--ds-console-btn-shadow);
+  color: var(--ds-console-text);
+}
+
+/* Titel als dunkle Tasten, der aktuelle mit goldenem Rahmen */
+.kodini-player-page--app .playlist-panel .playlist li:not(.playlist-empty) {
+  border: var(--ds-border-width) solid var(--ds-console-btn-border);
+  border-radius: var(--ds-radius-key);
+  background: var(--ds-console-btn);
+  box-shadow: var(--ds-console-btn-shadow);
+}
+
+.kodini-player-page--app .playlist-panel .playlist li:not(.playlist-empty):hover {
+  border-color: var(--ds-console-btn-border-hover);
+  background: var(--ds-console-btn-hover);
+}
+
+.kodini-player-page--app .playlist-panel .playlist li.active,
+.kodini-player-page--app .playlist-panel .playlist li.active:hover {
+  border-color: var(--ds-console-gold);
+  background: var(--ds-console-screen);
+  color: var(--ds-console-gold);
+}
+
+.kodini-player-page--app .playlist-panel .track-thumb:not(.track-thumb--cover) {
+  border-color: var(--ds-console-screen-border);
+  background: var(--ds-rail-dark);
+  color: var(--ds-console-gold);
+}
+
+.kodini-player-page--app .playlist-panel .info-tab {
+  border-top-color: var(--ds-console-border);
+  color: var(--ds-console-muted);
+}
+
+/* Desktop: Die Liste endet an der Unterkante der Bühne und scrollt darin */
+@media (min-width: 1025px) {
+  .kodini-player-page--app .app__main {
+    align-items: stretch;
+  }
+
+  .kodini-player-page--app .app__main > .stage {
+    align-self: start;
+  }
+
+  .kodini-player-page--app .app__main > .playlist-panel {
+    position: static;
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+  }
 }
 
 /* ---------- Player-Leiste: dunkle Konsole ---------- */

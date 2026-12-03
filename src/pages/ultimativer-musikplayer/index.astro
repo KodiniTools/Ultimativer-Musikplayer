@@ -11,6 +11,7 @@ import '../../assets/styles/kodini-landing.css'
 import de from '../../components/vue/ultimativer-musikplayer/i18n/locales/de.js'
 import en from '../../components/vue/ultimativer-musikplayer/i18n/locales/en.js'
 import { pageMeta } from '../../config/pageMeta.js'
+import { AUDIO_TOOLS } from '../../config/audioTools.js'
 import heroSmall from '../../assets/images/music-listening-560.webp'
 import heroLarge from '../../assets/images/music-listening-1120.webp'
 const t = de
@@ -140,6 +141,26 @@ const t = de
             <h3 data-i18n="features.free.title">{t.features.free.title}</h3>
             <p data-i18n="features.free.desc">{t.features.free.desc}</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weitere Audio-Tools -->
+    <section id="tools" class="tools">
+      <div class="container">
+        <h2 class="section-title" data-i18n="tools.title">{t.tools.title}</h2>
+        <div class="features-grid">
+          {AUDIO_TOOLS.map((tool) => (
+            <a class="feature-card tool-card" href={tool.url} target="_blank" rel="noopener noreferrer">
+              <div class="feature-icon"><i class={tool.icon} aria-hidden="true"></i></div>
+              <h3 data-i18n={`tools.${tool.key}.name`}>{t.tools[tool.key].name}</h3>
+              <p data-i18n={`tools.${tool.key}.desc`}>{t.tools[tool.key].desc}</p>
+              <span class="tool-card__cta">
+                <span data-i18n="tools.cta">{t.tools.cta}</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

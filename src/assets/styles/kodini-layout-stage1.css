@@ -14,7 +14,7 @@ html.kodini-player-page .app {
   color: var(--ds-text);
 }
 
-.kodini-player-page--app .app__main > :is(.stage, .playlist-panel, .tool-cards) {
+.kodini-player-page--app .app__main > :is(.stage, .playlist-panel) {
   min-width: 0;
 }
 
