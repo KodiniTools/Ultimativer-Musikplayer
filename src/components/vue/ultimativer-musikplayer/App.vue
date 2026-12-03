@@ -1,5 +1,5 @@
 <template>
-  <div class="app">
+  <div ref="appRef" class="app">
     <AppHeader />
 
     <main class="app__main">
@@ -24,7 +24,6 @@
         @track-deleted="handleTrackDeleted"
         @playlist-cleared="handlePlaylistCleared"
       />
-
 
       <audio ref="audioElementRef" style="display: none"></audio>
     </main>
@@ -59,7 +58,8 @@
 </template>
 
 <script setup>
-  import { ref, onMounted } from 'vue'
+  import { ref, onMounted, onBeforeUnmount } from 'vue'
+  import { observePageOffset } from './utils/pageOffset'
   import { useI18n } from 'vue-i18n'
   import { usePlayerStore } from './stores/playerStore'
   import { useToastStore } from './stores/toastStore'
@@ -103,6 +103,8 @@
 
   // Keyboard shortcuts help overlay
   const helpVisible = ref(false)
+  const appRef = ref(null)
+  let stopPageOffset = () => {}
 
   // Parse ID3/FLAC metadata (title/artist/album/cover) for each track
   useMetadata(store)
@@ -222,7 +224,11 @@
     })
   }
 
+  onBeforeUnmount(() => stopPageOffset())
+
   onMounted(async () => {
+    stopPageOffset = observePageOffset(appRef.value)
+
     if (audioElementRef.value) {
       audioPlayer.setupAudioElement(audioElementRef.value)
     }

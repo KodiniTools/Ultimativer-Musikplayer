@@ -96,9 +96,12 @@ html.kodini-player-page--app {
   /* Viewport-Reserven der Player-Seite (Desktop):
      Player-Leiste 92 px + 12 px Abstand unten + 16 px Luft */
   --ds-player-reserve: 120px;
-  /* alles außer dem Visualizer bei zugeklapptem Equalizer: globale Navigation (~70 px),
+  /* alles außer dem Visualizer bei zugeklapptem Equalizer, ohne die globale Navigation:
      Seitenabstand, Titelzeile, Bühnenrahmen mit Uploader und EQ-Kopf, Player-Reserve */
-  --ds-stage-reserve: 520px;
+  --ds-stage-reserve: 450px;
+  /* Höhe oberhalb der App (globale Navigation). utils/pageOffset.js misst sie zur Laufzeit
+     und überschreibt diesen Startwert auf <html>. */
+  --ds-page-offset: 70px;
 }
 
 /* === Seite: Light (nur Flächen und Text; Konsole bleibt dunkel) === */

@@ -67,8 +67,11 @@ aus `KodiniTools/Interaktiver-Audioequalizer` (Dark Navy, Light warmes Creme), d
 `tokens-console.css` legt dort die Flächen-/Texttokens auf Graphit um. Anwendung in
 `src/assets/styles/kodini-console-stage5.css`. Verläufe und Schatten nur über diese Tokens.
 Am Desktop passt die Player-Seite bei zugeklapptem Equalizer in den Viewport: Der Visualizer
-ist höchstens `100dvh - --ds-stage-reserve` hoch (520 px Reserve, darin ~70 px globale Navigation),
-der Abstand unten ist `--ds-player-reserve` (120 px).
+ist höchstens `100dvh - --ds-stage-reserve - --ds-page-offset` hoch. `--ds-stage-reserve` (450 px)
+ist alles in der App außer dem Visualizer, `--ds-page-offset` die Höhe der globalen Navigation
+(Startwert 70 px, `utils/pageOffset.js` misst sie zur Laufzeit). Der Footer (`.app-page-footer`)
+ist dort ab 1025 px ausgeblendet, der Abstand unten ist `--ds-player-reserve` (120 px). Beim
+Aufklappen rückt der Equalizer per `scrollIntoView` über die Player-Leiste.
 
 Das Seitenlayout des Players steht in `src/assets/styles/kodini-layout-stage1.css` (nur Tokens, keine
 eigenen Variablen); beide Astro-Seiten setzen dafür `html.kodini-player-page`.
