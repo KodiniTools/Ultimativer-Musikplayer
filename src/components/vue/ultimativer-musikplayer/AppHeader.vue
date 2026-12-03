@@ -10,7 +10,9 @@
       <span class="app__home-label">{{ t('nav.home') }}</span>
     </a>
     <div class="brand">
-      <h1 id="main-title">{{ t('nav.title') }}</h1>
+      <!-- prettier-ignore -->
+      <h1 id="main-title"><span class="app__title-lead">{{ t('hero.titleAccent') }}</span> <span class="app__title-accent">{{ t('hero.titleMain') }}</span></h1>
+      <p class="app__tagline">{{ t('hero.subtitle') }}</p>
     </div>
   </header>
 </template>

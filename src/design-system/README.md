@@ -58,6 +58,15 @@ Gewichts-Tokens 400 (nur Supreme Regular, `font-synthesis: none`), dazu `--ds-he
 (Hero 0.9fr/1.1fr, Bildrahmen 1120 × 630, Karten, FAQ 720 px). Der Player behält Blau-Gold.
 Bei Änderungen am Normalizer die Werte dort nachziehen; `landingNormalizer.spec.ts` prüft sie.
 
+**Player = Konsolen-Look des Interaktiven Audioequalizers (Etappe 5, Vorschau).** Auf der
+Player-Seite (`html.kodini-player-page--app`) gilt zusätzlich `tokens-console.css`: Seitenpalette
+aus `KodiniTools/Interaktiver-Audioequalizer` (Dark Navy, Light warmes Creme), dazu Konsolen-Tokens
+(`--ds-console-*`, `--ds-metal-*`, `--ds-knob-*`, `--ds-rail-*`), die Radien `--ds-radius-xl`
+(18 px), `--ds-radius-key` (12 px), `--ds-radius-console` (26 px) und der Titel zweifarbig
+(`--ds-title-gold`/`--ds-title-blue`). Bühne und Player-Leiste bleiben in beiden Themes dunkel:
+`tokens-console.css` legt dort die Flächen-/Texttokens auf Graphit um. Anwendung in
+`src/assets/styles/kodini-console-stage5.css`. Verläufe und Schatten nur über diese Tokens.
+
 Das Seitenlayout des Players steht in `src/assets/styles/kodini-layout-stage1.css` (nur Tokens, keine
 eigenen Variablen); beide Astro-Seiten setzen dafür `html.kodini-player-page`.
 

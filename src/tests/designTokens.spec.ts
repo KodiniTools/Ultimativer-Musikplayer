@@ -151,17 +151,17 @@ describe('Design-Tokens in Styles', () => {
     ).toEqual([])
   })
 
-  it('nutzen nur die drei Radien (plus Pille und Kreis)', () => {
+  it('nutzen nur die drei Radien (plus Pille, Kreis und Konsolen-Radien)', () => {
     expect(
       offending(
         (d) =>
           d.property === 'border-radius' &&
-          !/^(var\(--ds-radius-(sm|md|lg|full)\)|50%|inherit)$/.test(d.value)
+          !/^(var\(--ds-radius-(sm|md|lg|full|xl|key|console)\)|50%|inherit)$/.test(d.value)
       )
     ).toEqual([])
   })
 
-  it('setzen Schatten nur für Overlays, Fokus und den 1-px-Auswahlrahmen', () => {
+  it('setzen Schatten nur für Overlays, Fokus, 1-px-Auswahlrahmen und Konsolen-Tokens', () => {
     const allowed = [
       'none',
       'var(--ds-shadow-overlay)',
@@ -169,7 +169,14 @@ describe('Design-Tokens in Styles', () => {
       'var(--ds-focus-ring-inset)',
       'inset 0 0 0 var(--ds-border-width) var(--ds-accent)',
     ]
-    expect(offending((d) => d.property === 'box-shadow' && !allowed.includes(d.value))).toEqual([])
+    // Konsolen-Look (Etappe 5): Schatten nur über Tokens aus tokens-console.css
+    const consoleToken = /^var\(--ds-(console|metal|knob|rail|card)-[a-z-]+\)$/
+    expect(
+      offending(
+        (d) =>
+          d.property === 'box-shadow' && !allowed.includes(d.value) && !consoleToken.test(d.value)
+      )
+    ).toEqual([])
   })
 
   it('nutzen keine festen Farbwerte (außer Leinwand-Schwarz und Backdrop)', () => {

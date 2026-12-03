@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Konsolen-Look des Interaktiven Audioequalizers (VORSCHAU)
+   --------------------------------------------------------------------------
+   Werte aus KodiniTools/Interaktiver-Audioequalizer (Stand 9bbd1cb):
+   src/assets/main.css (Seitenpalette), kodini-layout-stage1.css (Titel)
+   und kodini-console-stage5.css (Konsole, Metallplatte, Regler).
+   Aktiv nur auf der Player-Seite (html.kodini-player-page--app).
+   Seitenflächen folgen dem Theme; Konsole und Player-Leiste bleiben in
+   beiden Themes dunkel, wie im Equalizer.
+   ========================================================================== */
+
+/* === Seite: Dark === */
+html.kodini-player-page--app {
+  --ds-surface-0: #0a1324;
+  --ds-surface-1: #111d33;
+  --ds-surface-2: #182741;
+  --ds-surface-3: #203452;
+  --ds-border: #2f4668;
+  --ds-border-strong: #466386;
+
+  --ds-text: #f2eee2;
+  --ds-text-2: #b8c3d2;
+  --ds-text-3: #a7b3c4;
+
+  --ds-accent: #d4a257;
+  --ds-accent-hover: #e5b76f;
+  --ds-accent-soft: rgba(212, 162, 87, 0.14);
+  --ds-on-accent: #091428;
+  --ds-link: #69d7e9;
+  --ds-page-glow: #10324a;
+
+  --ds-title-gold: #e6bc76;
+  --ds-title-blue: #48a0d8;
+  --ds-heading-accent: #69d7e9;
+  --ds-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* === Konsole (themeunabhängig dunkel) === */
+  --ds-console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --ds-console-bar: linear-gradient(180deg, #2c2f35, #1c1e22);
+  --ds-console-border: #3b4658;
+  --ds-console-text: #eef1f5;
+  --ds-console-muted: #9aa3b0;
+  --ds-console-gold: #e9c27c;
+  --ds-console-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ds-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --ds-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --ds-console-btn-border: #5a5f69;
+  --ds-console-btn-border-hover: #8c6a33;
+  --ds-console-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --ds-console-option-bg: #2a2c31;
+  --ds-console-screen: linear-gradient(180deg, #3a3c42, #26282d);
+  --ds-console-screen-border: #4a4d55;
+  --ds-console-screen-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --ds-console-canvas-border: #0c0f14;
+
+  /* Gebürstete Metallplatte unter den Equalizer-Reglern */
+  --ds-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.035) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #8a8f97 0%,
+      #c9ccd1 18%,
+      #e9eaec 32%,
+      #b9bcc2 50%,
+      #dcdde0 66%,
+      #a6aab1 84%,
+      #8d9198 100%
+    );
+  --ds-metal-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --ds-metal-text: #1b2230;
+  --ds-metal-chip: rgba(255, 255, 255, 0.55);
+
+  /* Goldene Reglerköpfe und blaue Schienen */
+  --ds-knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --ds-knob-gold-hover: linear-gradient(180deg, #fbe5b4, #e2b465 40%, #b5803a);
+  --ds-knob-border: #7a5218;
+  --ds-knob-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  --ds-on-knob: #2a1a04;
+  --ds-rail-dark: #101318;
+  --ds-rail-blue: #2f8ae8;
+  --ds-rail-blue-grad: linear-gradient(90deg, #1f6fd1, #4fb6ff);
+  --ds-rail-glow: 0 0 8px rgba(79, 182, 255, 0.6);
+  --ds-rail-shadow: inset 0 1px 2px #000;
+
+  /* Radien des Equalizers (Konsole, Panels, Tasten) */
+  --ds-radius-console: 26px;
+  --ds-radius-xl: 18px;
+  --ds-radius-key: 12px;
+}
+
+/* === Seite: Light (nur Flächen und Text; Konsole bleibt dunkel) === */
+html.kodini-player-page--app[data-theme='light'],
+html.kodini-player-page--app[data-theme='light'] body,
+html.kodini-player-page--app body.light-theme {
+  --ds-surface-0: #f6f5f1;
+  --ds-surface-1: #ffffff;
+  --ds-surface-2: #f0eee8;
+  --ds-surface-3: #ede9df;
+  --ds-border: #cbc6ba;
+  --ds-border-strong: #998f7e;
+
+  --ds-text: #14213a;
+  --ds-text-2: #3f4a60;
+  --ds-text-3: #4e5a70;
+
+  --ds-accent: #8f6320;
+  --ds-accent-hover: #755019;
+  --ds-accent-soft: rgba(143, 99, 32, 0.12);
+  --ds-on-accent: #ffffff;
+  --ds-link: #086a80;
+  --ds-page-glow: #e3eef0;
+
+  --ds-title-gold: #775115;
+  --ds-title-blue: #0058a0;
+  --ds-heading-accent: #086a80;
+  --ds-card-shadow: 0 1px 2px rgba(40, 30, 10, 0.06);
+  --ds-console-shadow:
+    0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* === Konsolen-Bereich: Visualizer-Bühne und Player-Leiste ===
+   Die Komponenten bleiben themeneutral; hier werden ihre Flächen- und
+   Texttokens auf die dunkle Konsole umgelegt (in beiden Themes gleich). */
+html.kodini-player-page--app .stage,
+html.kodini-player-page--app .player-bar {
+  color-scheme: dark;
+  --ds-surface-0: #16181d;
+  --ds-surface-1: #1f2126;
+  --ds-surface-2: #2a2c31;
+  --ds-surface-3: #3c3f46;
+  --ds-border: #3b4658;
+  --ds-border-strong: #5a5f69;
+
+  --ds-text: #eef1f5;
+  --ds-text-2: #aab2bd;
+  --ds-text-3: #9aa3b0;
+
+  --ds-accent: #e9c27c;
+  --ds-accent-hover: #f7dca0;
+  --ds-accent-soft: rgba(233, 194, 124, 0.16);
+  --ds-on-accent: #2a1a04;
+  --ds-link: #4fb6ff;
+}
+
+/* Füllstand der Equalizer-Schiene: --eq-fill setzt die Komponente je Band */
+html.kodini-player-page--app .eq__slider {
+  --ds-eq-rail: linear-gradient(
+    to top,
+    #2f8ae8 0,
+    #4fb6ff var(--eq-fill, 50%),
+    #101318 var(--eq-fill, 50%),
+    #101318 100%
+  );
+}
