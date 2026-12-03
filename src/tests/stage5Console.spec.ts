@@ -27,4 +27,15 @@ describe('Stylesheet Etappe 5', () => {
     expect(css).toMatch(/\.playlist-panel \{[^}]*background: var\(--ds-console-bg\);/)
     expect(css).toMatch(/\.playlist li\.active,[^{]*\{[^}]*border-color: var\(--ds-console-gold\);/)
   })
+
+  it('lässt die Seite bei zugeklapptem Equalizer in den Viewport passen', () => {
+    const desktop = css.slice(css.indexOf('@media (min-width: 1025px)'))
+    expect(desktop).toMatch(/\.app \{[^}]*padding-bottom: var\(--ds-player-reserve\);/)
+    expect(desktop).toMatch(
+      /\.visualizer \{[^}]*max-height: max\(calc\(var\(--ds-space-16\) \* 3\), calc\(100dvh - var\(--ds-stage-reserve\)\)\);/
+    )
+    expect(tokens).toMatch(/--ds-player-reserve: 120px;/)
+    expect(tokens).toMatch(/--ds-stage-reserve: 520px;/)
+    expect(css).not.toMatch(/app__tagline/)
+  })
 })

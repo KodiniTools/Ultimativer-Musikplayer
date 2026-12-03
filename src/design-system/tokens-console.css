@@ -92,6 +92,13 @@ html.kodini-player-page--app {
   --ds-radius-console: 26px;
   --ds-radius-xl: 18px;
   --ds-radius-key: 12px;
+
+  /* Viewport-Reserven der Player-Seite (Desktop):
+     Player-Leiste 92 px + 12 px Abstand unten + 16 px Luft */
+  --ds-player-reserve: 120px;
+  /* alles außer dem Visualizer bei zugeklapptem Equalizer: globale Navigation (~70 px),
+     Seitenabstand, Titelzeile, Bühnenrahmen mit Uploader und EQ-Kopf, Player-Reserve */
+  --ds-stage-reserve: 520px;
 }
 
 /* === Seite: Light (nur Flächen und Text; Konsole bleibt dunkel) === */
