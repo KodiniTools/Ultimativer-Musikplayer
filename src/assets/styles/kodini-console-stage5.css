@@ -249,7 +249,16 @@
   }
 
   .kodini-player-page--app .stage .stage__viz .visualizer {
-    max-height: max(calc(var(--ds-space-16) * 3), calc(100dvh - var(--ds-stage-reserve)));
+    max-height: max(
+      calc(var(--ds-space-16) * 3),
+      calc(100dvh - var(--ds-stage-reserve) - var(--ds-page-offset))
+    );
+  }
+
+  /* Der Footer würde die Seite verlängern und läge am Seitenende unter der Player-Leiste.
+     Am Desktop entfällt er hier; Landingpage und Mobilansicht zeigen ihn weiter. */
+  .kodini-player-page--app .app-page-footer {
+    display: none;
   }
 }
 
@@ -345,8 +354,18 @@
   background: var(--ds-rail-blue);
 }
 
+/* Aufgeklappter Equalizer rückt über die fixierte Player-Leiste (scrollIntoView) */
+.kodini-player-page--app .stage .eq {
+  scroll-margin-bottom: var(--ds-player-reserve);
+}
+
 /* ---------- Smartphone ---------- */
 @media (max-width: 480px) {
+  /* gestapelte Player-Leiste ist höher (siehe Etappe 4) */
+  .kodini-player-page--app .stage .eq {
+    scroll-margin-bottom: calc(var(--ds-space-16) * 2 + var(--ds-space-5));
+  }
+
   .kodini-player-page--app .app__header #main-title {
     font-size: var(--ds-text-2xl);
   }

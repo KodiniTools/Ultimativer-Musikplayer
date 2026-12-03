@@ -1,5 +1,5 @@
 <template>
-  <div class="eq" :class="{ 'eq--open': expanded }">
+  <div ref="rootRef" class="eq" :class="{ 'eq--open': expanded }">
     <div class="eq__header">
       <button
         type="button"
@@ -66,7 +66,7 @@
 </template>
 
 <script setup>
-  import { ref } from 'vue'
+  import { nextTick, ref, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { usePlayerStore } from './stores/playerStore'
   import {
@@ -81,6 +81,16 @@
   const store = usePlayerStore()
 
   const expanded = ref(false)
+  const rootRef = ref(null)
+
+  // Aufgeklappt ragt der Equalizer unter die fixierte Player-Leiste: nachrücken, bis er
+  // ganz sichtbar ist (Abstand über scroll-margin-bottom in den Styles).
+  watch(expanded, async (open) => {
+    if (!open) return
+    await nextTick()
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    rootRef.value?.scrollIntoView?.({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+  })
   const frequencies = EQ_FREQUENCIES
   const presetOrder = EQ_PRESET_ORDER
   const minDb = EQ_MIN_DB
