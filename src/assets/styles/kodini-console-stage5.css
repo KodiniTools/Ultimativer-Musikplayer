@@ -1,0 +1,300 @@
+/* Etappe 5 (VORSCHAU): Konsolen-Look des Interaktiven Audioequalizers.
+   Dunkle Konsole mit Display und gebürsteter Metallplatte, goldene Reglerköpfe,
+   blaue Schienen; Konsole und Player-Leiste bleiben in beiden Themes dunkel.
+   Alle Werte kommen aus src/design-system/tokens-console.css. */
+
+/* ---------- Titel wie im Equalizer: ohne Karte, zweifarbig, Untertitel ---------- */
+.kodini-player-page--app .app .app__header {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-inline: 0;
+  border: 0;
+  background: none;
+}
+
+.kodini-player-page--app .app__header .brand {
+  grid-column: 2;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--ds-space-5);
+  row-gap: var(--ds-space-1);
+}
+
+.kodini-player-page--app .app__header #main-title {
+  font-size: var(--ds-text-3xl);
+  font-weight: var(--ds-weight-regular);
+  letter-spacing: var(--ds-tracking-tight);
+  text-align: start;
+}
+
+.kodini-player-page--app .app__title-lead {
+  color: var(--ds-title-gold);
+}
+
+.kodini-player-page--app .app__title-accent {
+  color: var(--ds-title-blue);
+}
+
+.kodini-player-page--app .app__tagline {
+  color: var(--ds-heading-accent);
+  font-size: var(--ds-text-lg);
+}
+
+/* ---------- Konsole: Visualizer, Uploader, Equalizer ---------- */
+.kodini-player-page--app .stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-4);
+  border-color: var(--ds-console-border);
+  border-radius: var(--ds-radius-console);
+  background: var(--ds-console-bg);
+  box-shadow: var(--ds-console-shadow);
+  color: var(--ds-console-text);
+}
+
+/* Display-Rahmen um den Visualizer */
+.kodini-player-page--app .stage .stage__viz {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-console-screen-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-console-screen);
+  box-shadow: var(--ds-console-screen-shadow);
+}
+
+.kodini-player-page--app .stage .stage__viz .visualizer {
+  border-color: var(--ds-console-canvas-border);
+  border-radius: var(--ds-radius-sm);
+}
+
+.kodini-player-page--app .stage .viz-controls-bar {
+  border-color: var(--ds-console-btn-border);
+  background: var(--ds-console-btn);
+  box-shadow: var(--ds-console-btn-shadow);
+}
+
+.kodini-player-page--app .stage .stage__body {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.kodini-player-page--app .stage .uploader {
+  border-color: var(--ds-console-btn-border);
+  border-radius: var(--ds-radius-key);
+  background: none;
+}
+
+.kodini-player-page--app .stage .uploader .uploader__btn:not(.uploader__btn--primary),
+.kodini-player-page--app .stage .eq .eq__reset,
+.kodini-player-page--app .stage .eq .eq__preset select,
+.kodini-player-page--app .stage .viz-controls select {
+  border-color: var(--ds-console-btn-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-console-btn);
+  box-shadow: var(--ds-console-btn-shadow);
+  color: var(--ds-console-text);
+}
+
+.kodini-player-page--app .stage .uploader .uploader__btn:not(.uploader__btn--primary):hover,
+.kodini-player-page--app .stage .eq .eq__reset:hover,
+.kodini-player-page--app .stage .eq .eq__preset select:hover {
+  border-color: var(--ds-console-btn-border-hover);
+  background: var(--ds-console-btn-hover);
+}
+
+.kodini-player-page--app .stage select option {
+  background: var(--ds-console-option-bg);
+  color: var(--ds-console-text);
+}
+
+.kodini-player-page--app .stage .eq {
+  border-color: var(--ds-console-border);
+  border-radius: var(--ds-radius-key);
+  background: none;
+}
+
+.kodini-player-page--app .stage .eq .eq__header {
+  background: none;
+}
+
+/* Metallplatte mit Reglern */
+.kodini-player-page--app .stage .eq .eq__bands {
+  padding: var(--ds-space-3) var(--ds-space-2) var(--ds-space-2);
+  border-radius: var(--ds-radius-key);
+  background: var(--ds-metal-plate);
+  box-shadow: var(--ds-metal-shadow);
+}
+
+.kodini-player-page--app .stage .eq .eq__band {
+  background: none;
+}
+
+.kodini-player-page--app .stage .eq .eq__gain {
+  padding-inline: var(--ds-space-1);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-metal-chip);
+  color: var(--ds-metal-text);
+}
+
+.kodini-player-page--app .stage .eq .eq__freq {
+  color: var(--ds-metal-text);
+}
+
+.kodini-player-page--app .stage .eq .eq__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-eq-rail);
+  box-shadow: var(--ds-rail-shadow);
+}
+
+.kodini-player-page--app .stage .eq .eq__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--ds-space-5);
+  height: var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-knob-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-knob-gold);
+  box-shadow: var(--ds-knob-shadow);
+}
+
+.kodini-player-page--app .stage .eq .eq__slider::-moz-range-thumb {
+  width: var(--ds-space-5);
+  height: var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-knob-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-knob-gold);
+  box-shadow: var(--ds-knob-shadow);
+}
+
+.kodini-player-page--app .stage .eq .eq__slider:hover::-webkit-slider-thumb {
+  background: var(--ds-knob-gold-hover);
+}
+
+/* ---------- Wiedergabeliste: helle Karte mit größerem Radius ---------- */
+.kodini-player-page--app .playlist-panel,
+.kodini-player-page--app .tool-card {
+  border-radius: var(--ds-radius-xl);
+  box-shadow: var(--ds-card-shadow);
+}
+
+.kodini-player-page--app .playlist-panel .panel__header {
+  background: none;
+}
+
+/* ---------- Player-Leiste: dunkle Konsole ---------- */
+.kodini-player-page--app .player-bar__inner {
+  border-color: var(--ds-console-border);
+  border-radius: var(--ds-radius-xl);
+  background: var(--ds-console-bar);
+  box-shadow: var(--ds-console-shadow);
+  color: var(--ds-console-text);
+}
+
+.kodini-player-page--app .player-bar .pbar-btn,
+.kodini-player-page--app .player-bar .control-btn-sm,
+.kodini-player-page--app .player-bar .player-bar__thumb {
+  border: var(--ds-border-width) solid var(--ds-console-btn-border);
+  border-radius: var(--ds-radius-key);
+  background: var(--ds-console-btn);
+  box-shadow: var(--ds-console-btn-shadow);
+  color: var(--ds-console-text);
+}
+
+.kodini-player-page--app .player-bar .pbar-btn:hover,
+.kodini-player-page--app .player-bar .control-btn-sm:hover {
+  border-color: var(--ds-console-btn-border-hover);
+  background: var(--ds-console-btn-hover);
+}
+
+.kodini-player-page--app .player-bar .pbar-btn--active,
+.kodini-player-page--app .player-bar .control-btn-sm.active-mode {
+  border-color: var(--ds-console-btn-border-hover);
+  color: var(--ds-console-gold);
+}
+
+/* Wiedergabe-Taste als goldener Reglerkopf */
+.kodini-player-page--app .player-bar .pbar-btn--play,
+.kodini-player-page--app .player-bar .pbar-btn--play:hover {
+  border-color: var(--ds-knob-border);
+  background: var(--ds-knob-gold);
+  color: var(--ds-on-knob);
+}
+
+.kodini-player-page--app .player-bar .pbar-btn--play:hover {
+  background: var(--ds-knob-gold-hover);
+}
+
+/* Fortschritt: dunkle Schiene, blaue leuchtende Füllung, goldener Kopf */
+.kodini-player-page--app .player-bar .progress-bar {
+  height: var(--ds-space-1);
+  background: var(--ds-rail-dark);
+}
+
+.kodini-player-page--app .player-bar .progress-bar__fill {
+  background: var(--ds-rail-blue-grad);
+  box-shadow: var(--ds-rail-glow);
+}
+
+.kodini-player-page--app .player-bar .progress-bar__fill::after {
+  border-color: var(--ds-knob-border);
+  background: var(--ds-knob-gold);
+}
+
+.kodini-player-page--app .player-bar .timechip {
+  color: var(--ds-console-muted);
+}
+
+/* Lautstärke und Visualizer-Intensität: Schiene mit goldenem Kopf */
+.kodini-player-page--app :is(.player-bar .volume-slider, .stage .viz-slider),
+.kodini-player-page--app :is(.player-bar .volume-slider, .stage .viz-slider):hover {
+  background: var(--ds-rail-dark);
+  box-shadow: var(--ds-rail-shadow);
+}
+
+.kodini-player-page--app :is(.player-bar .volume-slider, .stage .viz-slider)::-webkit-slider-thumb {
+  width: var(--ds-space-6);
+  border: var(--ds-border-width) solid var(--ds-knob-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-knob-gold);
+  box-shadow: var(--ds-knob-shadow);
+}
+
+.kodini-player-page--app :is(.player-bar .volume-slider, .stage .viz-slider)::-moz-range-thumb {
+  width: var(--ds-space-6);
+  border: var(--ds-border-width) solid var(--ds-knob-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-knob-gold);
+  box-shadow: var(--ds-knob-shadow);
+}
+
+.kodini-player-page--app :is(.player-bar .volume-slider, .stage .viz-slider)::-moz-range-progress {
+  height: var(--ds-space-1);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-rail-blue);
+}
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 480px) {
+  .kodini-player-page--app .app__header #main-title {
+    font-size: var(--ds-text-2xl);
+  }
+
+  .kodini-player-page--app .app__tagline {
+    font-size: var(--ds-text-md);
+  }
+
+  .kodini-player-page--app .stage {
+    padding: var(--ds-space-2);
+    border-radius: var(--ds-radius-xl);
+  }
+
+  .kodini-player-page--app .stage .eq .eq__slider::-webkit-slider-thumb,
+  .kodini-player-page--app .stage .eq .eq__slider::-moz-range-thumb {
+    width: var(--ds-space-4);
+    height: var(--ds-space-2);
+  }
+}

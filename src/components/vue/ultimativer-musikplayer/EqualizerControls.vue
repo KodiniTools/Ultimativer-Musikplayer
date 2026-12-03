@@ -54,6 +54,7 @@
             :max="maxDb"
             step="1"
             :value="store.eqBands[i]"
+            :style="{ '--eq-fill': fillPercent(store.eqBands[i]) }"
             :aria-label="formatFrequency(freq) + ' Hz'"
             @input="store.setEqBand(i, Number($event.target.value))"
           />
@@ -84,6 +85,9 @@
   const presetOrder = EQ_PRESET_ORDER
   const minDb = EQ_MIN_DB
   const maxDb = EQ_MAX_DB
+
+  /** Füllstand der Schiene von unten bis zum Regler, z. B. 0 dB → '50%'. */
+  const fillPercent = (db) => `${((db - minDb) / (maxDb - minDb)) * 100}%`
 
   const formatGain = (db) => `${db > 0 ? '+' : ''}${db}`
 
