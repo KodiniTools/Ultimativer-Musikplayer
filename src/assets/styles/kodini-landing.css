@@ -137,7 +137,7 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
 }
 
 /* Abschnitte: Funktionen und FAQ auf Fläche 1, Karten darauf auf Fläche 0 bzw. im Kartenverlauf */
-.landing-page :is(.features, .faq, .cta) {
+.landing-page :is(.features, .tools, .faq, .cta) {
   padding-block: clamp(var(--ds-space-8), 5vw, var(--ds-space-16));
 }
 
@@ -203,6 +203,44 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
   margin: 0;
   color: var(--ds-text-2);
   font-size: var(--ds-text-md);
+}
+
+/* Weitere Audio-Tools: Karten als Links, Fläche 0 zwischen Funktionen und FAQ */
+.landing-page .tool-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-page .tool-card .feature-icon {
+  color: var(--ds-accent);
+}
+
+.landing-page .tool-card p {
+  flex-grow: 1;
+}
+
+.landing-page .tool-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-3);
+  color: var(--ds-link);
+  font-size: var(--ds-text-md);
+}
+
+.landing-page .tool-card__cta i {
+  font-size: var(--ds-text-xs);
+}
+
+.landing-page .tool-card:hover .tool-card__cta {
+  color: var(--ds-accent);
+}
+
+.landing-page .tool-card:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
 }
 
 /* FAQ */
