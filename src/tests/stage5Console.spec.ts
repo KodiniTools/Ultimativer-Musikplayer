@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { contrastRatio } from '../design-system/__tests__/tokenTestUtils'
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), 'utf8')
 const css = read('../assets/styles/kodini-console-stage5.css').replace(/\/\*[\s\S]*?\*\//g, '')
@@ -52,5 +53,28 @@ describe('Stylesheet Etappe 5', () => {
 
   it('hält den aufgeklappten Equalizer über der Player-Leiste', () => {
     expect(css).toMatch(/\.stage \.eq \{[^}]*scroll-margin-bottom: var\(--ds-player-reserve\);/)
+  })
+
+  it('macht die Konsole im hellen Modus hell und hält WCAG AA ein', () => {
+    const light = tokens.slice(tokens.indexOf('/* === Seite: Light'))
+    const pick = (name: string, src = light) =>
+      src.match(new RegExp(`${name}:\\s*(#[0-9a-f]{6})`))?.[1] ?? ''
+    expect(light).toMatch(/--ds-console-bg: linear-gradient\(180deg, #ffffff, #f3f1ec\);/)
+    expect(tokens).toMatch(
+      /html\.kodini-player-page--app\[data-theme='light'\] :is\(\.stage, \.playlist-panel, \.player-bar\)/
+    )
+    const consoleBg = '#f3f1ec'
+    expect(contrastRatio(pick('--ds-console-text'), consoleBg)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(pick('--ds-console-muted'), '#f1eee7')).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(pick('--ds-console-gold'), '#ece7db')).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(pick('--ds-console-btn-border'), consoleBg)).toBeGreaterThanOrEqual(3)
+    expect(contrastRatio(pick('--ds-rail-blue'), pick('--ds-rail-dark'))).toBeGreaterThanOrEqual(3)
+  })
+
+  it('lässt den Dunkelmodus der Konsole unverändert', () => {
+    const dark = tokens.slice(0, tokens.indexOf('/* === Seite: Light'))
+    expect(dark).toMatch(/--ds-console-bg: linear-gradient\(180deg, #23262d, #16181d\);/)
+    expect(dark).toMatch(/--ds-rail-dark: #101318;/)
+    expect(dark).toMatch(/--ds-rail-outline: none;/)
   })
 })

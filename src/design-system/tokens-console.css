@@ -5,8 +5,8 @@
    src/assets/main.css (Seitenpalette), kodini-layout-stage1.css (Titel)
    und kodini-console-stage5.css (Konsole, Metallplatte, Regler).
    Aktiv nur auf der Player-Seite (html.kodini-player-page--app).
-   Seitenflächen folgen dem Theme; Konsole und Player-Leiste bleiben in
-   beiden Themes dunkel, wie im Equalizer.
+   Seitenflächen folgen dem Theme. Konsole und Player-Leiste sind im
+   Dunkelmodus Graphit, im hellen Modus Porzellan (Gold und Metall bleiben).
    ========================================================================== */
 
 /* === Seite: Dark === */
@@ -87,6 +87,7 @@ html.kodini-player-page--app {
   --ds-rail-blue-grad: linear-gradient(90deg, #1f6fd1, #4fb6ff);
   --ds-rail-glow: 0 0 8px rgba(79, 182, 255, 0.6);
   --ds-rail-shadow: inset 0 1px 2px #000;
+  --ds-rail-outline: none;
 
   /* Radien des Equalizers (Konsole, Panels, Tasten) */
   --ds-radius-console: 26px;
@@ -104,7 +105,7 @@ html.kodini-player-page--app {
   --ds-page-offset: 70px;
 }
 
-/* === Seite: Light (nur Flächen und Text; Konsole bleibt dunkel) === */
+/* === Seite: Light (Flächen, Text und helle Konsole) === */
 html.kodini-player-page--app[data-theme='light'],
 html.kodini-player-page--app[data-theme='light'] body,
 html.kodini-player-page--app body.light-theme {
@@ -131,7 +132,35 @@ html.kodini-player-page--app body.light-theme {
   --ds-heading-accent: #086a80;
   --ds-card-shadow: 0 1px 2px rgba(40, 30, 10, 0.06);
   --ds-console-shadow:
-    0 30px 60px -24px rgba(40, 30, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 48px -24px rgba(40, 30, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* === Konsole hell: Porzellan statt Graphit (Gold und Metallplatte bleiben) ===
+     Text und Bedienelemente erfüllen WCAG AA: Text >= 4.5:1, Rahmen/Schienen >= 3:1. */
+  --ds-console-bg: linear-gradient(180deg, #ffffff, #f3f1ec);
+  --ds-console-bar: linear-gradient(180deg, #ffffff, #f4f2ed);
+  --ds-console-border: #cbc6ba;
+  --ds-console-text: #14213a;
+  --ds-console-muted: #4e5a70;
+  --ds-console-gold: #7a5416;
+  --ds-console-btn: linear-gradient(180deg, #ffffff, #f1eee7);
+  --ds-console-btn-hover: linear-gradient(180deg, #fdf8ec, #f1e8d4);
+  --ds-console-btn-border: #8c8577;
+  --ds-console-btn-border-hover: #8f6320;
+  --ds-console-btn-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(40, 30, 10, 0.08);
+  --ds-console-option-bg: #ffffff;
+  --ds-console-screen: linear-gradient(180deg, #f7f4ec, #ece7db);
+  --ds-console-screen-border: #b9b2a3;
+  --ds-console-screen-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(40, 30, 10, 0.12);
+  --ds-console-canvas-border: #8c8577;
+
+  --ds-knob-shadow: 0 1px 3px rgba(40, 30, 10, 0.35);
+  --ds-rail-dark: #c9c3b6;
+  --ds-rail-blue: #1060c8;
+  --ds-rail-blue-grad: linear-gradient(90deg, #0b4fa8, #1f74dc);
+  --ds-rail-glow: none;
+  /* 1-px-Kontur #8c8577 hebt die hellen Schienen mit 3.2:1 von der Konsole ab */
+  --ds-rail-shadow: inset 0 0 0 1px #8c8577, inset 0 1px 2px rgba(40, 30, 10, 0.25);
+  --ds-rail-outline: inset 0 0 0 1px #8c8577;
 }
 
 /* === Konsolen-Bereich: Visualizer-Bühne, Wiedergabeliste und Player-Leiste ===
@@ -159,6 +188,28 @@ html.kodini-player-page--app .player-bar {
   --ds-link: #4fb6ff;
 }
 
+/* Konsolen-Bereich hell: dieselben Tokens auf Porzellan (Dark bleibt unverändert) */
+html.kodini-player-page--app[data-theme='light'] :is(.stage, .playlist-panel, .player-bar),
+html.kodini-player-page--app body.light-theme :is(.stage, .playlist-panel, .player-bar) {
+  color-scheme: light;
+  --ds-surface-0: #f6f5f1;
+  --ds-surface-1: #ffffff;
+  --ds-surface-2: #f0eee8;
+  --ds-surface-3: #e6e2d8;
+  --ds-border: #cbc6ba;
+  --ds-border-strong: #8c8577;
+
+  --ds-text: #14213a;
+  --ds-text-2: #3f4a60;
+  --ds-text-3: #4e5a70;
+
+  --ds-accent: #8f6320;
+  --ds-accent-hover: #755019;
+  --ds-accent-soft: rgba(143, 99, 32, 0.12);
+  --ds-on-accent: #ffffff;
+  --ds-link: #086a80;
+}
+
 /* Füllstand der Equalizer-Schiene: --eq-fill setzt die Komponente je Band */
 html.kodini-player-page--app .eq__slider {
   --ds-eq-rail: linear-gradient(
@@ -167,5 +218,16 @@ html.kodini-player-page--app .eq__slider {
     #4fb6ff var(--eq-fill, 50%),
     #101318 var(--eq-fill, 50%),
     #101318 100%
+  );
+}
+
+html.kodini-player-page--app[data-theme='light'] .eq__slider,
+html.kodini-player-page--app body.light-theme .eq__slider {
+  --ds-eq-rail: linear-gradient(
+    to top,
+    #0b4fa8 0,
+    #1f74dc var(--eq-fill, 50%),
+    #c9c3b6 var(--eq-fill, 50%),
+    #c9c3b6 100%
   );
 }
