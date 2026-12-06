@@ -1,6 +1,6 @@
 /* Etappe 5 (VORSCHAU): Konsolen-Look des Interaktiven Audioequalizers.
-   Dunkle Konsole mit Display und gebürsteter Metallplatte, goldene Reglerköpfe,
-   blaue Schienen; Konsole und Player-Leiste bleiben in beiden Themes dunkel.
+   Konsole mit Display und gebürsteter Metallplatte, goldene Reglerköpfe,
+   blaue Schienen; Konsole und Player-Leiste: Dark Graphit, Light Porzellan.
    Alle Werte kommen aus src/design-system/tokens-console.css. */
 
 /* ---------- Titel wie im Equalizer: ohne Karte, zweifarbig, Untertitel ---------- */
@@ -309,6 +309,7 @@
 .kodini-player-page--app .player-bar .progress-bar {
   height: var(--ds-space-1);
   background: var(--ds-rail-dark);
+  box-shadow: var(--ds-rail-outline);
 }
 
 .kodini-player-page--app .player-bar .progress-bar__fill {

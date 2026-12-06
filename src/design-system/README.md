@@ -63,8 +63,11 @@ Player-Seite (`html.kodini-player-page--app`) gilt zusätzlich `tokens-console.c
 aus `KodiniTools/Interaktiver-Audioequalizer` (Dark Navy, Light warmes Creme), dazu Konsolen-Tokens
 (`--ds-console-*`, `--ds-metal-*`, `--ds-knob-*`, `--ds-rail-*`), die Radien `--ds-radius-xl`
 (18 px), `--ds-radius-key` (12 px), `--ds-radius-console` (26 px) und der Titel zweifarbig
-(`--ds-title-gold`/`--ds-title-blue`). Bühne und Player-Leiste bleiben in beiden Themes dunkel:
-`tokens-console.css` legt dort die Flächen-/Texttokens auf Graphit um. Anwendung in
+(`--ds-title-gold`/`--ds-title-blue`). Bühne, Playlist und Player-Leiste sind im Dunkelmodus
+Graphit, im hellen Modus Porzellan (weiß/creme, Gold-Text `#7a5416`, Reglerköpfe und Metallplatte
+bleiben): `tokens-console.css` legt dort die Flächen-/Texttokens je Theme um. Die hellen Schienen
+haben eine 1-px-Kontur (`--ds-rail-outline`, 3.2:1 gegen die Konsole); alle Paare erfüllen WCAG AA
+(`stage5Console.spec.ts`). Der Visualizer-Canvas bleibt in beiden Themes schwarz. Anwendung in
 `src/assets/styles/kodini-console-stage5.css`. Verläufe und Schatten nur über diese Tokens.
 Am Desktop passt die Player-Seite bei zugeklapptem Equalizer in den Viewport: Der Visualizer
 ist höchstens `100dvh - --ds-stage-reserve - --ds-page-offset` hoch. `--ds-stage-reserve` (450 px)
