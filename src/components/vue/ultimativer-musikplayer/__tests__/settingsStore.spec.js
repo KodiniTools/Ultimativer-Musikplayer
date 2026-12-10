@@ -2,7 +2,12 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { nextTick } from 'vue'
 import i18n from '../i18n'
-import { readStoredLocale, readStoredTheme, useSettingsStore } from '../stores/settingsStore'
+import {
+  readStoredLocale,
+  readStoredTheme,
+  resolveInitialTheme,
+  useSettingsStore,
+} from '../stores/settingsStore'
 
 const NAV_HTML = `
   <nav class="global-nav" data-i18n-aria="aria.mainNav">
@@ -54,6 +59,13 @@ describe('settingsStore', () => {
     expect(readStoredTheme()).toBe('light')
     localStorage.setItem('locale', 'fr')
     expect(readStoredLocale()).toBe('de')
+  })
+
+  it('?theme= (Embed-iframe) hat Vorrang vor dem gespeicherten Theme', () => {
+    expect(resolveInitialTheme('?theme=dark', 'light')).toBe('dark')
+    expect(resolveInitialTheme('?theme=light', 'dark')).toBe('light')
+    expect(resolveInitialTheme('?theme=sepia', 'dark')).toBe('dark')
+    expect(resolveInitialTheme('', null)).toBe('light')
   })
 
   it('?lang=en hat Vorrang und setzt Sprache, Titel, Canonical und hreflang', () => {

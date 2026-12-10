@@ -1,6 +1,6 @@
 <template>
   <div ref="appRef" class="app">
-    <AppHeader />
+    <AppHeader :embed="embed" />
 
     <main class="app__main">
       <section class="panel stage">
@@ -86,6 +86,11 @@
   import ToastContainer from './ToastContainer.vue'
   import ShortcutsHelp from './ShortcutsHelp.vue'
   import EqualizerControls from './EqualizerControls.vue'
+
+  defineProps({
+    /** Embed-Ansicht (/ultimativer-musikplayer/embed/): Header verlinkt kodinitools.com im neuen Tab. */
+    embed: { type: Boolean, default: false },
+  })
 
   const { t } = useI18n()
   const store = usePlayerStore()

@@ -43,6 +43,8 @@ export default {
     current: 'Ultimate Player',
     home: 'Home',
     homeAria: 'Back to the music player home page',
+    embedLink: 'Open on KodiniTools',
+    embedAria: 'Open the music player on kodinitools.com in a new tab',
   },
   upload: {
     files: 'Select Files',

@@ -42,13 +42,50 @@ Er enthält:
 
 - die 301-Weiterleitung vom alten Pfad `/ultimativermusikplayer` auf den neuen,
 - einen Cache-Block für die fingerprinted Assets unter `/_astro/`,
-- die Haupt-Location mit SSI (Navigation, Footer, Cookie-Banner).
+- die Embed-Location `/ultimativer-musikplayer/embed/` ohne SSI, die per
+  `Content-Security-Policy: frame-ancestors *` auf jeder Domain eingebettet werden darf,
+- die Haupt-Location mit SSI (Navigation, Footer, Cookie-Banner) und Clickjacking-Schutz
+  (`X-Frame-Options: SAMEORIGIN`, `frame-ancestors 'self'`).
+
+**Wichtig zu Headern:** `add_header` in einer `location` ersetzt alle `add_header` aus dem
+`server { … }`-Block, es wird nichts geerbt. Setzt der Server-Block oder ein `include`
+(z. B. `security-headers.conf`) per `more_set_headers` ein globales `X-Frame-Options`, muss es
+für `/embed/` mit `more_clear_headers X-Frame-Options;` entfernt werden. Gleiches gilt bei
+`add_header_inherit merge;` (ab nginx 1.29.3).
 
 Im Server-Block darf **kein** alter Block `location /ultimativermusikplayer { alias … }`
 mehr stehen. Er würde mit der Weiterleitung kollidieren.
 
 ```bash
 nginx -t && systemctl reload nginx
+```
+
+## Einbetten (iframe)
+
+Die Embed-Ansicht ist derselbe Player ohne Navigation, Footer und Cookie-Banner von
+kodinitools.com. Oben links führt „Auf KodiniTools öffnen“ (neuer Tab) zur Landingpage.
+Snippet für Nutzer:
+
+```html
+<iframe
+  src="https://kodinitools.com/ultimativer-musikplayer/embed/"
+  title="Ultimativer Musikplayer – KodiniTools"
+  width="100%"
+  height="820"
+  style="border: 0; border-radius: 12px; max-width: 1280px"
+  allow="autoplay; fullscreen"
+  loading="lazy"
+></iframe>
+```
+
+Optionen per Query: `?theme=dark` oder `?theme=light`, `?lang=en` (kombinierbar,
+z. B. `embed/?theme=dark&lang=en`). Auf Mobilgeräten (< 480 px) reicht `height="760"`.
+
+```bash
+# Embed-Route: frame-ancestors *, kein X-Frame-Options
+curl -sI https://kodinitools.com/ultimativer-musikplayer/embed/ | grep -iE 'x-frame|content-security'
+# App-Seite: weiterhin SAMEORIGIN
+curl -sI https://kodinitools.com/ultimativer-musikplayer/app/ | grep -iE 'x-frame|content-security'
 ```
 
 ## Prüfen
