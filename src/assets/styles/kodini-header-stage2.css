@@ -80,8 +80,13 @@ html.kodini-player-page .global-nav :is(a, button):focus-visible {
   overflow-wrap: anywhere;
 }
 
-.kodini-player-page .app__home:hover {
+.kodini-player-page :is(.app__home, .app__embed):hover {
   border-color: var(--ds-link);
+}
+
+.kodini-player-page .app__embed:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
 }
 
 @media (min-width: 641px) {
@@ -102,7 +107,7 @@ html.kodini-player-page .global-nav :is(a, button):focus-visible {
 
 @media (max-width: 640px) {
   .kodini-player-page .app .app__header {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .kodini-player-page .app__header .brand {

@@ -1,6 +1,6 @@
 <template>
   <div ref="appRef" class="app">
-    <AppHeader :embed="embed" />
+    <AppHeader :embed="embed" @open-embed="embedVisible = true" />
 
     <main class="app__main">
       <section class="panel stage">
@@ -54,6 +54,14 @@
     </button>
 
     <ShortcutsHelp :visible="helpVisible" @close="helpVisible = false" />
+
+    <EmbedDialog
+      v-if="!embed"
+      :visible="embedVisible"
+      :initial-theme="settings.theme"
+      :initial-locale="settings.locale"
+      @close="embedVisible = false"
+    />
   </div>
 </template>
 
@@ -86,6 +94,7 @@
   import ToastContainer from './ToastContainer.vue'
   import ShortcutsHelp from './ShortcutsHelp.vue'
   import EqualizerControls from './EqualizerControls.vue'
+  import EmbedDialog from './EmbedDialog.vue'
 
   defineProps({
     /** Embed-Ansicht (/ultimativer-musikplayer/embed/): Header verlinkt kodinitools.com im neuen Tab. */
@@ -95,7 +104,7 @@
   const { t } = useI18n()
   const store = usePlayerStore()
   const toast = useToastStore()
-  useSettingsSync()
+  const settings = useSettingsSync()
 
   const audioElementRef = ref(null)
   const audioPlayer = useAudioPlayer(store)
@@ -108,6 +117,8 @@
 
   // Keyboard shortcuts help overlay
   const helpVisible = ref(false)
+  // Dialog „Player einbetten“
+  const embedVisible = ref(false)
   const appRef = ref(null)
   let stopPageOffset = () => {}
 

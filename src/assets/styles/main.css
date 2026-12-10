@@ -105,8 +105,9 @@ textarea {
   padding: var(--ds-space-2) 0;
 }
 
-/* Button secondary als Link zur Landing-Page */
-.app__home {
+/* Button secondary als Link zur Landing-Page und Button „Einbetten“ */
+.app__home,
+.app__embed {
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -128,11 +129,20 @@ textarea {
     border-color var(--ds-duration) var(--ds-ease);
 }
 
-.app__home:hover {
+.app__home:hover,
+.app__embed:hover {
   background: var(--ds-surface-3);
 }
 
-.app__home i {
+.app__embed {
+  grid-column: 3;
+  justify-self: end;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app__home i,
+.app__embed i {
   color: var(--ds-text-2);
   font-size: var(--ds-icon-sm);
 }
@@ -975,11 +985,13 @@ body
   }
 
   /* Unter sm nur das Icon, das Label trägt aria-label */
-  .app__home {
+  .app__home,
+  .app__embed {
     padding: 0;
   }
 
-  .app__home-label {
+  .app__home-label,
+  .app__embed-label {
     display: none;
   }
 

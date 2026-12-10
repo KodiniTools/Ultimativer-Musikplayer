@@ -70,10 +70,38 @@ describe('AppHeader', () => {
       )
     })
 
+    it('zeigt in der Embed-Ansicht keinen Einbetten-Button', () => {
+      const wrapper = mount(AppHeader, { props: { embed: true }, global: { plugins: [i18n] } })
+      expect(wrapper.find('button.app__embed').exists()).toBe(false)
+    })
+
     it('öffnet ohne embed-Prop keinen neuen Tab', () => {
       const wrapper = mount(AppHeader, { global: { plugins: [i18n] } })
       expect(wrapper.find('a.app__home--embed').exists()).toBe(false)
       expect(wrapper.get('a.app__home').attributes('target')).toBeUndefined()
+    })
+  })
+
+  describe('Button „Einbetten“', () => {
+    it('öffnet den Dialog und ist beschriftet', async () => {
+      const wrapper = mount(AppHeader, { global: { plugins: [i18n] } })
+      const button = wrapper.get('button.app__embed')
+      expect(button.attributes('type')).toBe('button')
+      expect(button.attributes('aria-haspopup')).toBe('dialog')
+      expect(button.attributes('aria-label')).toBe('Player auf der eigenen Website einbetten')
+      expect(button.text()).toBe('Einbetten')
+      expect(button.get('i').attributes('aria-hidden')).toBe('true')
+      await button.trigger('click')
+      expect(wrapper.emitted('open-embed')).toHaveLength(1)
+    })
+
+    it('übersetzt den Button', () => {
+      i18n.global.locale.value = 'en'
+      const wrapper = mount(AppHeader, { global: { plugins: [i18n] } })
+      expect(wrapper.get('button.app__embed').text()).toBe('Embed')
+      expect(wrapper.get('button.app__embed').attributes('aria-label')).toBe(
+        'Embed the player on your own website'
+      )
     })
   })
 })
