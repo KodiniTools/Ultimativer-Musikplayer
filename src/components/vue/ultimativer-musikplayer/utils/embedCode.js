@@ -8,16 +8,16 @@ const THEMES = ['light', 'dark']
 const LOCALES = ['de', 'en']
 
 /**
- * Adresse der Embed-Ansicht. Standardwerte (hell, Deutsch) werden weggelassen,
- * damit die URL kurz bleibt; ungültige Werte fallen auf den Standard zurück.
+ * Adresse der Embed-Ansicht. Theme und Sprache stehen immer explizit in der URL,
+ * damit nichts vom Zustand der Hauptseite abhängt; ungültige Werte fallen auf hell/Deutsch.
  * @param {{ theme?: string, locale?: string }} [opts]
  */
 export function buildEmbedUrl({ theme = 'light', locale = 'de' } = {}) {
-  const params = new URLSearchParams()
-  if (THEMES.includes(theme) && theme !== 'light') params.set('theme', theme)
-  if (LOCALES.includes(locale) && locale !== 'de') params.set('lang', locale)
-  const query = params.toString()
-  return query ? `${EMBED_URL}?${query}` : EMBED_URL
+  const params = new URLSearchParams({
+    theme: THEMES.includes(theme) ? theme : 'light',
+    lang: LOCALES.includes(locale) ? locale : 'de',
+  })
+  return `${EMBED_URL}?${params}`
 }
 
 function escapeAttr(value) {

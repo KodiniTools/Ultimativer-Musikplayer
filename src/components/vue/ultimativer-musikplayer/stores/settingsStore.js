@@ -5,11 +5,14 @@ import { themeColorsV2 } from '../../../../design-system/tokens-v2'
 import { syncNavLangButtons, syncNavThemeIcons, translateSsiNav } from '../utils/ssiNav'
 import { resolveInitialLocale } from '../utils/localeSeo'
 import { applyAppHead } from '../utils/appSeo'
+import { isEmbedPage } from '../utils/embedMode'
 
 const THEMES = ['light', 'dark']
 const LOCALES = ['de', 'en']
 
+// In der Embed-Ansicht weder lesen noch schreiben (siehe utils/embedMode.js).
 function readStorage(key) {
+  if (isEmbedPage()) return null
   try {
     return localStorage.getItem(key)
   } catch {
@@ -18,6 +21,7 @@ function readStorage(key) {
 }
 
 function writeStorage(key, value) {
+  if (isEmbedPage()) return
   try {
     localStorage.setItem(key, value)
   } catch {

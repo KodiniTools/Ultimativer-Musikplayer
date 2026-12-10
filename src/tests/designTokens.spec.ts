@@ -259,9 +259,11 @@ describe('Theme vor dem ersten Paint', () => {
     const head = text.slice(0, text.indexOf('</head>'))
     const surface0 = expectedSurface0(page)
     expect(surface0.light).toMatch(/^#[0-9a-f]{6}$/)
-    expect(head).toMatch(
-      /<script is:inline>[\s\S]*localStorage\.getItem\('theme'\)[\s\S]*data-theme/
-    )
+    // Embed-Ansicht: Theme nur aus ?theme (nicht aus dem Speicher der Hauptseite)
+    const themeSource = page.endsWith('embed.astro')
+      ? /<script is:inline>[\s\S]*URLSearchParams\(location\.search\)\.get\('theme'\)[\s\S]*data-theme/
+      : /<script is:inline>[\s\S]*localStorage\.getItem\('theme'\)[\s\S]*data-theme/
+    expect(head).toMatch(themeSource)
     expect(head).toContain(`<meta name="theme-color" content="${surface0.light}" />`)
     expect(head).toContain(surface0.dark)
     expect(text).toMatch(/<body>\s*<script is:inline>[\s\S]*light-theme/)
