@@ -26,6 +26,18 @@
       <!-- prettier-ignore -->
       <h1 id="main-title"><span class="app__title-lead">{{ t('hero.titleAccent') }}</span> <span class="app__title-accent">{{ t('hero.titleMain') }}</span></h1>
     </div>
+    <button
+      v-if="!embed"
+      type="button"
+      class="app__embed"
+      aria-haspopup="dialog"
+      :aria-label="t('embed.buttonAria')"
+      :title="t('embed.buttonAria')"
+      @click="emit('open-embed')"
+    >
+      <i class="fa-solid fa-code" aria-hidden="true"></i>
+      <span class="app__embed-label">{{ t('embed.button') }}</span>
+    </button>
   </header>
 </template>
 
@@ -36,6 +48,8 @@
     /** Eingebettete Ansicht (iframe auf fremder Domain): Link öffnet kodinitools.com im neuen Tab. */
     embed: { type: Boolean, default: false },
   })
+  /** open-embed: Dialog „Player einbetten“ öffnen (nur Player-Seite). */
+  const emit = defineEmits(['open-embed'])
 
   /** Landing-Page des Musikplayers (Astro-Base /ultimativer-musikplayer). */
   const LANDING_URL = '/ultimativer-musikplayer/'
