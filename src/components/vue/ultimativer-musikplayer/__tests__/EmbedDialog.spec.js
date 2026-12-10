@@ -16,20 +16,20 @@ function mountDialog(props = {}) {
 }
 
 describe('embedCode', () => {
-  it('lässt Standardwerte in der URL weg', () => {
-    expect(buildEmbedUrl()).toBe(EMBED_URL)
-    expect(buildEmbedUrl({ theme: 'light', locale: 'de' })).toBe(EMBED_URL)
+  it('nennt Theme und Sprache immer explizit, auch für hell/Deutsch', () => {
+    expect(buildEmbedUrl()).toBe(`${EMBED_URL}?theme=light&lang=de`)
+    expect(buildEmbedUrl({ theme: 'light', locale: 'de' })).toBe(`${EMBED_URL}?theme=light&lang=de`)
   })
 
   it('setzt theme und lang für Dunkel und Englisch, ignoriert Unbekanntes', () => {
     expect(buildEmbedUrl({ theme: 'dark', locale: 'en' })).toBe(`${EMBED_URL}?theme=dark&lang=en`)
-    expect(buildEmbedUrl({ theme: 'sepia', locale: 'fr' })).toBe(EMBED_URL)
+    expect(buildEmbedUrl({ theme: 'sepia', locale: 'fr' })).toBe(`${EMBED_URL}?theme=light&lang=de`)
   })
 
   it('erzeugt einen iframe mit escaptem Titel', () => {
     const code = buildEmbedCode({ theme: 'dark', locale: 'de', title: 'A "B" <C>' })
     expect(code).toMatch(/^<iframe\n/)
-    expect(code).toContain(`src="${EMBED_URL}?theme=dark"`)
+    expect(code).toContain(`src="${EMBED_URL}?theme=dark&amp;lang=de"`)
     expect(code).toContain('title="A &quot;B&quot; &lt;C&gt;"')
     expect(code).toContain('loading="lazy"')
     expect(code).toMatch(/><\/iframe>$/)
@@ -63,11 +63,11 @@ describe('EmbedDialog', () => {
 
     await wrapper.get('[data-test="embed-theme"]').setValue('light')
     await wrapper.get('[data-test="embed-locale"]').setValue('de')
-    expect(textarea.element.value).toContain(`src="${EMBED_URL}"`)
+    expect(textarea.element.value).toContain(`src="${EMBED_URL}?theme=light&amp;lang=de"`)
     expect(textarea.element.value).toContain('title="Ultimativer Musikplayer – KodiniTools"')
 
     const preview = wrapper.get('a.embed-btn')
-    expect(preview.attributes('href')).toBe(EMBED_URL)
+    expect(preview.attributes('href')).toBe(`${EMBED_URL}?theme=light&lang=de`)
     expect(preview.attributes('target')).toBe('_blank')
     expect(preview.attributes('rel')).toBe('noopener')
     expect(preview.attributes('aria-label')).toBe('Vorschau der Embed-Ansicht in neuem Tab öffnen')

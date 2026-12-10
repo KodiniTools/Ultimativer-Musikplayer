@@ -22,14 +22,12 @@ import '../../assets/styles/kodini-console-stage5.css'
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#eef5fc" />
-  <!-- Theme vor dem ersten Paint: ?theme= (vom einbettenden iframe) vor gespeichertem Wert. -->
+  <!-- Theme vor dem ersten Paint nur aus ?theme= (Standard hell), nie aus dem
+       Browserspeicher: die Einstellung der Hauptseite darf die Embed-Ansicht nicht beeinflussen. -->
   <script is:inline>
     try {
-      var urlTheme = new URLSearchParams(location.search).get('theme')
       var storedTheme =
-        urlTheme === 'dark' || urlTheme === 'light'
-          ? urlTheme
-          : localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+        new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light'
       document.documentElement.setAttribute('data-theme', storedTheme)
       document.documentElement.classList.toggle('dark', storedTheme === 'dark')
       var themeMeta = document.querySelector('meta[name="theme-color"]')

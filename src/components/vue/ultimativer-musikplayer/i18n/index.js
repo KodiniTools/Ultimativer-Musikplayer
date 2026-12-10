@@ -2,8 +2,11 @@ import { createI18n } from 'vue-i18n'
 import de from './locales/de'
 import en from './locales/en'
 import { resolveInitialLocale } from '../utils/localeSeo'
+import { isEmbedPage } from '../utils/embedMode'
 
 function readLocale() {
+  // Embed-Ansicht: Sprache nur aus ?lang, nicht aus der Einstellung der Hauptseite
+  if (isEmbedPage()) return null
   try {
     return localStorage.getItem('locale')
   } catch {

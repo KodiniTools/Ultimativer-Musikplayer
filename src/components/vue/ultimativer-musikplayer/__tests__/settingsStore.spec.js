@@ -68,6 +68,22 @@ describe('settingsStore', () => {
     expect(resolveInitialTheme('', null)).toBe('light')
   })
 
+  it('Embed-Ansicht: ignoriert gespeicherte Werte und überschreibt sie nicht', () => {
+    localStorage.setItem('theme', 'dark')
+    localStorage.setItem('locale', 'en')
+    document.documentElement.classList.add('kodini-player-page--embed')
+    expect(readStoredTheme()).toBe('light')
+    expect(readStoredLocale()).toBe('de')
+    store = useSettingsStore()
+    expect(store.theme).toBe('light')
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light')
+    store.setTheme('dark')
+    expect(localStorage.getItem('theme')).toBe('dark')
+    store.setTheme('light')
+    expect(localStorage.getItem('theme')).toBe('dark')
+    expect(localStorage.getItem('locale')).toBe('en')
+  })
+
   it('?lang=en hat Vorrang und setzt Sprache, Titel, Canonical und hreflang', () => {
     localStorage.setItem('locale', 'de')
     window.history.replaceState(null, '', '/ultimativer-musikplayer/app/?lang=en')

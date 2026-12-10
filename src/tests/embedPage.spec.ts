@@ -30,6 +30,7 @@ describe('Embed-Ansicht (/ultimativer-musikplayer/embed/)', () => {
   })
 
   it('wird nicht indexiert und verweist kanonisch auf die App-Seite', () => {
+    expect(embed).not.toMatch(/localStorage/)
     expect(embed).toMatch(/<meta name="robots" content="noindex, follow" \/>/)
     expect(embed).toMatch(
       /<link rel="canonical" href="https:\/\/kodinitools.com\/ultimativer-musikplayer\/app\/" \/>/
