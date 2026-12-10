@@ -25,10 +25,18 @@ function writeStorage(key, value) {
   }
 }
 
-/** Gespeichertes Theme oder 'light' (Standard wie im Collage Maker). */
-export function readStoredTheme() {
-  const stored = readStorage('theme')
+/**
+ * Start-Theme: ?theme=light|dark (z. B. vom einbettenden iframe), dann gespeichertes Theme,
+ * sonst 'light' (Standard wie im Collage Maker).
+ */
+export function resolveInitialTheme(search, stored) {
+  const fromUrl = new URLSearchParams(search).get('theme')
+  if (THEMES.includes(fromUrl)) return fromUrl
   return THEMES.includes(stored) ? stored : 'light'
+}
+
+export function readStoredTheme() {
+  return resolveInitialTheme(globalThis.location?.search ?? '', readStorage('theme'))
 }
 
 /** Startsprache: ?lang=de|en (hreflang-Ziel), dann gespeicherte Sprache, sonst 'de'. */
