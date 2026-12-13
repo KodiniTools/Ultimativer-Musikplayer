@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * Hellgold-Buttons (Vorschau): Dark mit dunkler Schrift, Light mit weißer Schrift
+ * Hellgold-Buttons: Dark mit dunkler Schrift, Light mit weißer Schrift
  * und dunklem Umriss. Prüft Kontraste (WCAG AA), Einbindung und Geltungsbereich.
  */
 import { describe, expect, it } from 'vitest'

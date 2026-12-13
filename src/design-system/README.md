@@ -76,7 +76,7 @@ ist alles in der App außer dem Visualizer, `--ds-page-offset` die Höhe der glo
 ist dort ab 1025 px ausgeblendet, der Abstand unten ist `--ds-player-reserve` (120 px). Beim
 Aufklappen rückt der Equalizer per `scrollIntoView` über die Player-Leiste.
 
-**Hellgold-Buttons (Vorschau).** `tokens-buttons.css` (`--ds-btn-gold*`, `--ds-on-btn-gold`,
+**Hellgold-Buttons.** `tokens-buttons.css` (`--ds-btn-gold*`, `--ds-on-btn-gold`,
 `--ds-btn-gold-text-outline`) und `src/assets/styles/kodini-buttons-gold.css` färben alle Buttons
 auf Landing, Player und Embed hellgold: Dark mit dunkler Schrift (#2a1a04, ab 6.8:1), Light mit
 weißer Schrift und 1-px-Umriss #2a1a04 (nach WCAG 2.2, „contrast ratio“ Note 5, zählt der schmale
