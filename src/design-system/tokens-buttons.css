@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Hellgold-Buttons (VORSCHAU)
+   --------------------------------------------------------------------------
+   Alle Buttons der Seiten (Landing, Player, Embed) sind hellgold.
+   Dark:  dunkle Schrift (#2a1a04) auf Hellgold, 8.3:1 bis 12.6:1.
+   Light: weiße Schrift mit dunklem 1-px-Umriss (#2a1a04).
+          Weiß auf Hellgold allein hätte nur 1.3:1 bis 2.0:1. Nach WCAG 2.2
+          (Begriff „contrast ratio“, Note 5) zählt ein schmaler Umriss als Teil
+          des Buchstabens: Umriss gegen Fläche 8.3:1 bis 12.6:1, Weiß gegen
+          Umriss 16.8:1.
+   Rahmen #7a5218 hebt die Fläche im hellen Modus mit >= 6.3:1 von der Seite ab
+   (WCAG 1.4.11). Aktive Umschalter: dunkleres Gold plus 2-px-Innenring, damit
+   der Zustand nicht nur an der Farbe hängt.
+   ========================================================================== */
+
+:root {
+  --ds-btn-gold: #ecc274;
+  --ds-btn-gold-grad: linear-gradient(180deg, #f7dca0 0%, #ecc274 55%, #dfae5c 100%);
+  --ds-btn-gold-hover: #f2cd86;
+  --ds-btn-gold-grad-hover: linear-gradient(180deg, #fbe6b8 0%, #f2cd86 55%, #e6b968 100%);
+  --ds-btn-gold-pressed: #d6a457;
+  --ds-btn-gold-grad-pressed: linear-gradient(180deg, #e0b061 0%, #cf9c4c 100%);
+  --ds-btn-gold-border: #7a5218;
+  --ds-btn-gold-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --ds-btn-gold-pressed-ring: inset 0 0 0 2px #7a5218;
+
+  --ds-on-btn-gold: #2a1a04;
+  --ds-btn-gold-text-outline: none;
+}
+
+:root[data-theme='light'],
+.light-theme {
+  --ds-on-btn-gold: #ffffff;
+  --ds-btn-gold-text-outline:
+    1px 0 0 #2a1a04, -1px 0 0 #2a1a04, 0 1px 0 #2a1a04, 0 -1px 0 #2a1a04, 1px 1px 0 #2a1a04,
+    -1px -1px 0 #2a1a04, 1px -1px 0 #2a1a04, -1px 1px 0 #2a1a04;
+}

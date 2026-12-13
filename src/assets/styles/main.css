@@ -10,6 +10,7 @@
    ========================================================================== */
 
 @import '../../design-system/tokens-v2.css';
+@import '../../design-system/tokens-buttons.css';
 
 /* === Schrift: Supreme in 400, 500 und 700 (600 fällt auf Bold) === */
 @font-face {

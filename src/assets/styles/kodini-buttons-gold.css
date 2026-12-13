@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Hellgold-Buttons (VORSCHAU) – Werte in src/design-system/tokens-buttons.css
+   --------------------------------------------------------------------------
+   Gilt für alle Buttons und button-artigen Links auf Landing, Player und
+   Embed. Ausgenommen sind Löschen (bleibt --ds-danger), FAQ-Zeilen,
+   Toast-Schließen und die globale Navigation (SSI-Partial).
+   Nur Farben, Rahmen und Schatten ändern sich; Größen und Layout bleiben.
+
+   Spezifität: Die bisherigen Regeln stehen in Konsole, Landing und
+   Komponenten-Styles mit bis zu 0,5,0 (Uploader-Zweitbutton, Hover 0,6,0). Die doppelte Klasse
+   auf <html> hebt diese Datei verlässlich darüber, ohne !important.
+   ========================================================================== */
+
+html.kodini-player-page.kodini-player-page
+  :is(
+    .player-bar .pbar-btn,
+    .control-btn-sm,
+    .stage .uploader .uploader__btn,
+    .eq__toggle,
+    .eq__reset,
+    .app__home,
+    .app__embed,
+    .shortcuts-fab,
+    .shortcuts-modal__close,
+    .embed-modal__close,
+    .embed-btn,
+    .landing-page .btn-hero
+  ) {
+  border: var(--ds-border-width) solid var(--ds-btn-gold-border);
+  background: var(--ds-btn-gold) var(--ds-btn-gold-grad);
+  box-shadow: var(--ds-btn-gold-shadow);
+  color: var(--ds-on-btn-gold);
+  text-shadow: var(--ds-btn-gold-text-outline);
+}
+
+/* Icons und Beschriftung übernehmen die Button-Schrift */
+html.kodini-player-page.kodini-player-page
+  :is(
+    .player-bar .pbar-btn,
+    .control-btn-sm,
+    .stage .uploader .uploader__btn,
+    .eq__toggle,
+    .eq__reset,
+    .app__home,
+    .app__embed,
+    .shortcuts-fab,
+    .shortcuts-modal__close,
+    .embed-modal__close,
+    .embed-btn,
+    .landing-page .btn-hero
+  )
+  :is(i, span, svg) {
+  color: inherit;
+}
+
+html.kodini-player-page.kodini-player-page
+  :is(
+    .player-bar .pbar-btn,
+    .control-btn-sm,
+    .stage .uploader .uploader__btn,
+    .eq__toggle,
+    .eq__reset,
+    .app__home,
+    .app__embed,
+    .shortcuts-fab,
+    .shortcuts-modal__close,
+    .embed-modal__close,
+    .embed-btn,
+    .landing-page .btn-hero
+  ):hover:not(:disabled) {
+  border-color: var(--ds-btn-gold-border);
+  background: var(--ds-btn-gold-hover) var(--ds-btn-gold-grad-hover);
+  color: var(--ds-on-btn-gold);
+}
+
+/* Aktive Umschalter (Zufall, Wiederholen, Stumm, Equalizer offen):
+   dunkleres Gold plus Innenring, Zustand nicht nur über Farbe */
+html.kodini-player-page.kodini-player-page
+  :is(
+    .player-bar .pbar-btn--active,
+    .control-btn-sm.active-mode,
+    .eq__toggle[aria-expanded='true']
+  ),
+html.kodini-player-page.kodini-player-page
+  :is(
+    .player-bar .pbar-btn--active,
+    .control-btn-sm.active-mode,
+    .eq__toggle[aria-expanded='true']
+  ):hover:not(:disabled) {
+  background: var(--ds-btn-gold-pressed) var(--ds-btn-gold-grad-pressed);
+  box-shadow: var(--ds-btn-gold-pressed-ring);
+}
+
+/* Fokus bleibt der Ring in --ds-link, auch über dem Innenring */
+html.kodini-player-page.kodini-player-page
+  :is(
+    .player-bar .pbar-btn,
+    .control-btn-sm,
+    .stage .uploader .uploader__btn,
+    .eq__toggle,
+    .eq__reset,
+    .app__home,
+    .app__embed,
+    .shortcuts-fab,
+    .shortcuts-modal__close,
+    .embed-modal__close,
+    .embed-btn,
+    .landing-page .btn-hero
+  ):focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}

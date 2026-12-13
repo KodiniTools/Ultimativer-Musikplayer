@@ -169,8 +169,9 @@ describe('Design-Tokens in Styles', () => {
       'var(--ds-focus-ring-inset)',
       'inset 0 0 0 var(--ds-border-width) var(--ds-accent)',
     ]
-    // Konsolen-Look (Etappe 5): Schatten nur über Tokens aus tokens-console.css
-    const consoleToken = /^var\(--ds-(console|metal|knob|rail|card)-[a-z-]+\)$/
+    // Konsolen-Look (Etappe 5) und Hellgold-Buttons: Schatten nur über Tokens aus
+    // tokens-console.css bzw. tokens-buttons.css
+    const consoleToken = /^var\(--ds-(console|metal|knob|rail|card|btn-gold)-[a-z-]+\)$/
     expect(
       offending(
         (d) =>
