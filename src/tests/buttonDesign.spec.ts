@@ -81,11 +81,6 @@ describe('Gefüllte Gold-Buttons nutzen die Fill-Tokens', () => {
     )
   })
 
-  it('Navigation: aktive Sprache', () => {
-    expect(headerCss).toContain('--nav-selected: var(--ds-accent-fill);')
-    expect(headerCss).toContain('--nav-on-selected: var(--ds-on-accent-fill);')
-  })
-
   it('kein Button kombiniert mehr --ds-accent als Fläche mit --ds-on-accent als Text', () => {
     for (const css of [landingCss, mainCss, uploader])
       expect(css).not.toMatch(
@@ -95,9 +90,8 @@ describe('Gefüllte Gold-Buttons nutzen die Fill-Tokens', () => {
 })
 
 describe('Sprachumschalter in der SSI-Navigation', () => {
-  it('markiert die aktive Sprache mit !important und Fill-Tokens (wie Playlist Generator)', () => {
-    expect(headerCss).toMatch(
-      /\.global-nav-lang-btn\.active\.active\.active \{\s*background: var\(--nav-selected\) var\(--nav-selected-grad\) !important;\s*color: var\(--nav-on-selected\) !important;/
-    )
+  it('überlässt die aktive Sprache dem zentralen Home-Partial', () => {
+    expect(headerCss).not.toContain('.global-nav-lang-btn')
+    expect(headerCss).not.toContain('--nav-selected')
   })
 })
