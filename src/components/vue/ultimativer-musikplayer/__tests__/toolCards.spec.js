@@ -21,7 +21,7 @@ const EXPECTED = {
 describe('Weitere Audio-Tools', () => {
   it('listet die sechs Tools in fester Reihenfolge', () => {
     expect(AUDIO_TOOLS.map((tool) => [tool.key, tool.url])).toEqual(Object.entries(EXPECTED))
-    for (const tool of AUDIO_TOOLS) expect(tool.icon).toMatch(/^fa-solid fa-[a-z-]+$/)
+    for (const tool of AUDIO_TOOLS) expect(tool).not.toHaveProperty('icon')
   })
 
   it.each(Object.keys(EXPECTED))('%s hat Name und Beschreibung in DE und EN', (key) => {
@@ -31,11 +31,14 @@ describe('Weitere Audio-Tools', () => {
     }
   })
 
-  it('stehen auf der Landingpage oberhalb der FAQ, nicht mehr im Player', () => {
+  it('stehen als letzter Abschnitt der Landingpage, nach FAQ und Schluss-Aufruf', () => {
     const tools = landing.indexOf('<section id="tools" class="tools">')
     const faq = landing.indexOf('<section id="faq" class="faq">')
-    expect(tools).toBeGreaterThan(-1)
-    expect(tools).toBeLessThan(faq)
+    const cta = landing.indexOf('<section class="cta">')
+    expect(faq).toBeGreaterThan(-1)
+    expect(tools).toBeGreaterThan(faq)
+    expect(tools).toBeGreaterThan(cta)
+    expect(landing.indexOf('<section', tools + 1)).toBe(-1)
     expect(landing).toContain('{AUDIO_TOOLS.map((tool) =>')
     expect(landing).toContain('data-i18n="tools.title"')
     expect(landing).toContain('data-i18n="tools.cta"')

@@ -40,7 +40,7 @@ const t = de
   </script>
 
   <title>MP3 Player online – Musikplayer mit Visualizer | KodiniTools</title>
-  <meta name="description" content="MP3 Player online und kostenlos: Musik im Browser abspielen mit 7 Visualisierungen, Playlist und Equalizer. Für MP3, WAV, FLAC, M4A, OGG. Ohne Registrierung." />
+  <meta name="description" content="MP3 Player online und kostenlos: Musik im Browser abspielen mit 10 Visualisierungen, Playlist und Equalizer. Für MP3, WAV, FLAC, M4A, OGG. Ohne Registrierung." />
   <meta name="keywords" content="MP3 Player online, Musikplayer im Browser, lokale Musik abspielen, Audio Player online, Visualizer, Equalizer, Playlist, kostenlos" />
 
   <link rel="canonical" href="https://kodinitools.com/ultimativer-musikplayer/" />
@@ -53,7 +53,7 @@ const t = de
 
   <!-- Open Graph -->
   <meta property="og:title" content="MP3 Player online – Musikplayer mit Visualizer" />
-  <meta property="og:description" content="MP3 Player online und kostenlos: Musik im Browser abspielen mit 7 Visualisierungen, Playlist und Equalizer. Für MP3, WAV, FLAC, M4A, OGG. Ohne Registrierung." />
+  <meta property="og:description" content="MP3 Player online und kostenlos: Musik im Browser abspielen mit 10 Visualisierungen, Playlist und Equalizer. Für MP3, WAV, FLAC, M4A, OGG. Ohne Registrierung." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kodinitools.com/ultimativer-musikplayer/" />
 
@@ -113,32 +113,26 @@ const t = de
         <h2 class="section-title" data-i18n="features.title">{t.features.title}</h2>
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></div>
             <h3 data-i18n="features.viz.title">{t.features.viz.title}</h3>
             <p data-i18n="features.viz.desc">{t.features.viz.desc}</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
             <h3 data-i18n="features.eq.title">{t.features.eq.title}</h3>
             <p data-i18n="features.eq.desc">{t.features.eq.desc}</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-list" aria-hidden="true"></i></div>
             <h3 data-i18n="features.playlist.title">{t.features.playlist.title}</h3>
             <p data-i18n="features.playlist.desc">{t.features.playlist.desc}</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
             <h3 data-i18n="features.responsive.title">{t.features.responsive.title}</h3>
             <p data-i18n="features.responsive.desc">{t.features.responsive.desc}</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></div>
             <h3 data-i18n="features.theme.title">{t.features.theme.title}</h3>
             <p data-i18n="features.theme.desc">{t.features.theme.desc}</p>
           </div>
           <div class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
             <h3 data-i18n="features.free.title">{t.features.free.title}</h3>
             <p data-i18n="features.free.desc">{t.features.free.desc}</p>
           </div>
@@ -146,23 +140,21 @@ const t = de
       </div>
     </section>
 
-    <!-- Weitere Audio-Tools -->
-    <section id="tools" class="tools">
+    <!-- In drei Schritten -->
+    <section id="steps" class="steps">
       <div class="container">
-        <h2 class="section-title" data-i18n="tools.title">{t.tools.title}</h2>
-        <div class="features-grid">
-          {AUDIO_TOOLS.map((tool) => (
-            <a class="feature-card tool-card" href={tool.url} target="_blank" rel="noopener noreferrer">
-              <div class="feature-icon"><i class={tool.icon} aria-hidden="true"></i></div>
-              <h3 data-i18n={`tools.${tool.key}.name`}>{t.tools[tool.key].name}</h3>
-              <p data-i18n={`tools.${tool.key}.desc`}>{t.tools[tool.key].desc}</p>
-              <span class="tool-card__cta">
-                <span data-i18n="tools.cta">{t.tools.cta}</span>
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </span>
-            </a>
+        <h2 class="section-title" data-i18n="steps.title">{t.steps.title}</h2>
+        <ol class="features-grid steps-list" role="list">
+          {(['load', 'setup', 'listen'] as const).map((step, index) => (
+            <li class="feature-card step-card">
+              <h3>
+                <span class="step-card__number">{index + 1}.</span>{' '}
+                <span data-i18n={`steps.${step}.title`}>{t.steps[step].title}</span>
+              </h3>
+              <p data-i18n={`steps.${step}.desc`}>{t.steps[step].desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
@@ -174,7 +166,6 @@ const t = de
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span data-i18n="faq.formats.question">{t.faq.formats.question}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
               <p data-i18n="faq.formats.answer">{t.faq.formats.answer}</p>
@@ -183,7 +174,6 @@ const t = de
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span data-i18n="faq.free.question">{t.faq.free.question}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
               <p data-i18n="faq.free.answer">{t.faq.free.answer}</p>
@@ -192,7 +182,6 @@ const t = de
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span data-i18n="faq.visualization.question">{t.faq.visualization.question}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
               <p data-i18n="faq.visualization.answer">{t.faq.visualization.answer}</p>
@@ -201,7 +190,6 @@ const t = de
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span data-i18n="faq.mobile.question">{t.faq.mobile.question}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
               <p data-i18n="faq.mobile.answer">{t.faq.mobile.answer}</p>
@@ -210,7 +198,6 @@ const t = de
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span data-i18n="faq.privacy.question">{t.faq.privacy.question}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
               <p data-i18n="faq.privacy.answer">{t.faq.privacy.answer}</p>
@@ -219,7 +206,6 @@ const t = de
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span data-i18n="faq.upload_limit.question">{t.faq.upload_limit.question}</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
               <p data-i18n="faq.upload_limit.answer">{t.faq.upload_limit.answer}</p>
@@ -234,9 +220,24 @@ const t = de
       <div class="container">
         <p class="cta-text" data-i18n="cta.text">{t.cta.text}</p>
         <a href="/ultimativer-musikplayer/app/" class="btn-hero btn-hero--secondary">
-          <i class="fa-solid fa-headphones" aria-hidden="true"></i>
           <span data-i18n="cta.button">{t.cta.button}</span>
         </a>
+      </div>
+    </section>
+
+    <!-- Passende KodiniTools: ganz am Ende der Seite -->
+    <section id="tools" class="tools">
+      <div class="container">
+        <h2 class="section-title" data-i18n="tools.title">{t.tools.title}</h2>
+        <div class="features-grid">
+          {AUDIO_TOOLS.map((tool) => (
+            <a class="feature-card tool-card" href={tool.url} target="_blank" rel="noopener noreferrer">
+              <h3 data-i18n={`tools.${tool.key}.name`}>{t.tools[tool.key].name}</h3>
+              <p data-i18n={`tools.${tool.key}.desc`}>{t.tools[tool.key].desc}</p>
+              <span class="tool-card__cta" data-i18n="tools.cta">{t.tools.cta}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   </main>
@@ -245,17 +246,15 @@ const t = de
   <!--#include virtual="/partials/cookie-banner.html" -->
 
   <script>
-    // FAQ: Antwort ein-/ausblenden, aria-expanded und Symbol (+/−) nachführen
+    // FAQ: Antwort ein-/ausblenden und aria-expanded nachführen
     document.querySelectorAll('.faq-item').forEach((item) => {
       const button = item.querySelector('.faq-question')
       const answer = item.querySelector('.faq-answer')
-      const icon = item.querySelector('.faq-icon')
       button?.addEventListener('click', () => {
         const open = button.getAttribute('aria-expanded') !== 'true'
         button.setAttribute('aria-expanded', String(open))
         answer?.toggleAttribute('hidden', !open)
         item.classList.toggle('faq-open', open)
-        if (icon) icon.textContent = open ? '−' : '+'
       })
     })
   </script>

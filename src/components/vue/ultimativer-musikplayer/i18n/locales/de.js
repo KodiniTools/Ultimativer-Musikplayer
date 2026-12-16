@@ -3,40 +3,55 @@ export default {
     title: 'Ultimativer Musikplayer',
     titleAccent: 'Ultimativer',
     titleMain: 'Musikplayer',
-    subtitle: 'Kostenloser MP3-Player mit Visualizer, Playlist und Equalizer',
-    desc: 'Erleben Sie Musik auf eine völlig neue Art mit unserem kostenlosen Musikplayer. Ausgestattet mit fortschrittlicher Audio-Visualisierung, umfassenden Playlist-Funktionen und modernem, responsivem Design.',
+    subtitle: 'Lokale Musik direkt im Browser abspielen',
+    desc: 'Spiele lokale MP3-, WAV-, FLAC- oder OGG-Dateien direkt im Browser ab – mit eigener Playlist, Equalizer und 10 Echtzeit-Visualisierungen. Kostenlos, ohne Upload und ohne Anmeldung.',
     cta: 'Musikplayer jetzt starten',
   },
   features: {
     title: 'Hauptfunktionen',
     viz: {
       title: 'Audio-Visualisierung',
-      desc: '10 verschiedene Visualizer-Modi: Ribbon, Waves, Nebula, Spectrum, Orbits, Starfield, Grid, Aurora, Kaleidoscope und Particles. Passen Sie die Intensität in Echtzeit an.',
+      desc: '10 Visualizer-Modi, von Mirror Bars und Liquid Wave über DNA Helix und Warp Tunnel bis Aurora, Mandala und Sparks. Die Intensität stellst du in Echtzeit ein.',
     },
     eq: {
       title: 'Equalizer & Steuerung',
-      desc: 'Volle Kontrolle über Lautstärke, Wiedergabe, Vor-/Zurückspulen und Stummschaltung. Loop- und Shuffle-Modi für abwechslungsreiches Hören.',
+      desc: 'Passe den Klang während der Wiedergabe an: 10-Band-Equalizer mit Presets, jederzeit ein- und ausschaltbar. Dazu Lautstärke, Stummschaltung, Vor/Zurück, Loop und Shuffle.',
     },
     playlist: {
       title: 'Playlist-Management',
-      desc: 'Laden Sie beliebig viele Titel. Shuffle, Loop, Titel löschen und direkte Titelauswahl. Unterstützte Formate: MP3, WAV, FLAC, M4A, OGG.',
+      desc: 'Lade beliebig viele Titel oder ganze Ordner, sortiere sie per Drag & Drop, durchsuche die Playlist und springe direkt zu einem Titel. Formate: MP3, WAV, FLAC, M4A, OGG.',
     },
     responsive: {
       title: 'Responsive Design',
-      desc: 'Perfekt optimiert für Desktop, Tablet und Smartphone. Alle Funktionen sind für Touch-Bedienung optimiert.',
+      desc: 'Läuft auf Desktop, Tablet und Smartphone. Alle Bedienelemente funktionieren auch per Touch.',
     },
     theme: {
       title: 'Dark & Light Theme',
-      desc: 'Wählen Sie zwischen einem eleganten dunklen und einem hellen Design – anpassbar an Ihre Präferenzen.',
+      desc: 'Wähle zwischen dunklem und hellem Design.',
     },
     free: {
       title: 'Kostenlos & Privat',
-      desc: 'Keine Registrierung, keine Werbung, keine versteckten Kosten. Ihre Audio-Dateien bleiben lokal auf Ihrem Gerät.',
+      desc: 'Keine Registrierung, keine Werbung, keine Kosten. Deine Audiodateien bleiben auf deinem Gerät.',
+    },
+  },
+  steps: {
+    title: 'In drei Schritten Musik abspielen',
+    load: {
+      title: 'Musikdateien laden',
+      desc: 'Ziehe einzelne Titel oder ganze Musikordner per Drag & Drop in den Player oder wähle sie auf deinem Gerät aus.',
+    },
+    setup: {
+      title: 'Wiedergabe & Visualizer einstellen',
+      desc: 'Sortiere deine Playlist, aktiviere Shuffle oder Loop, passe den Equalizer an und wähle einen der 10 Visualizer-Modi.',
+    },
+    listen: {
+      title: 'Direkt im Browser hören',
+      desc: 'Steuere Wiedergabe und Visualisierungs-Intensität in Echtzeit, auf Desktop, Tablet oder Smartphone.',
     },
   },
   cta: {
-    text: 'Bereit, Musik auf eine neue Art zu erleben?',
-    button: 'Jetzt ausprobieren',
+    text: 'Deine Musik, direkt im Browser.',
+    button: 'Player öffnen',
   },
   nav: {
     title: 'Ultimativer Musikplayer',
@@ -129,7 +144,7 @@ export default {
     buttonAria: 'Player auf der eigenen Website einbetten',
     title: 'Player einbetten',
     intro:
-      'Binden Sie den Musikplayer kostenlos auf Ihrer Website ein: Code kopieren und an der gewünschten Stelle in Ihr HTML einfügen.',
+      'Binde den Musikplayer kostenlos auf deiner Website ein: Code kopieren und an der gewünschten Stelle in dein HTML einfügen.',
     theme: 'Design',
     themeLight: 'Hell',
     themeDark: 'Dunkel',
@@ -158,30 +173,30 @@ export default {
     help: 'Diese Hilfe anzeigen',
   },
   tools: {
-    title: 'Weitere Audio-Tools',
+    title: 'Passende KodiniTools für deinen Workflow',
     cta: 'Jetzt ausprobieren',
     converter: {
       name: 'MP3-Konverter',
       desc: 'Audio-Dateien schnell und einfach ins MP3-Format konvertieren.',
     },
     playlist: {
-      name: 'Playlist-Konverter',
-      desc: 'Playlists zwischen verschiedenen Formaten und Plattformen umwandeln.',
+      name: 'Wiedergabelisten-Konverter',
+      desc: 'Mehrere Audiodateien (MP3, WAV, FLAC) zu einer einzigen durchgehenden Audiodatei zusammenfügen.',
     },
     equalizer: {
-      name: 'Equalizer',
-      desc: 'Audio-Frequenzen mit einem professionellen 19-Band-Equalizer anpassen.',
+      name: '19-Band Equalizer',
+      desc: 'Bass, Höhen und 19 Frequenzbänder im Browser anpassen und das Ergebnis als WAV aufnehmen.',
     },
     visualizer: {
       name: 'Visualizer',
       desc: 'Musikvideos mit Audio-Visualisierung erstellen und als MP4 exportieren.',
     },
     normalizer: {
-      name: 'Audio Normalizer',
-      desc: 'Lautstärke nach EBU R128 angleichen, auch für mehrere Dateien gleichzeitig.',
+      name: 'Audio-Normalizer',
+      desc: 'Lautstärke nach EBU R128 (LUFS), RMS oder Peak angleichen, direkt im Browser.',
     },
     cutter: {
-      name: 'Audio Cutter',
+      name: 'Audio-Schneider',
       desc: 'Audiodateien millisekundengenau im Browser schneiden, ohne Upload.',
     },
   },
@@ -190,32 +205,32 @@ export default {
     formats: {
       question: 'Welche Audio-Formate werden unterstützt?',
       answer:
-        'Unser Player unterstützt alle gängigen Audio-Formate: MP3, WAV, FLAC, M4A, OGG, AAC und WebM. Die Unterstützung hängt von Ihrem Browser ab, aber moderne Browser unterstützen fast alle Formate.',
+        'Der Player spielt MP3, WAV, FLAC, M4A, OGG, AAC und WebM ab. Was genau läuft, hängt von deinem Browser ab; aktuelle Browser unterstützen fast alle diese Formate.',
     },
     free: {
       question: 'Ist der Musikplayer kostenlos?',
       answer:
-        'Ja, der Player ist vollständig kostenlos und Open Source. Es gibt keine versteckten Kosten, keine Registrierung erforderlich und keine Werbung.',
+        'Ja, der Player ist kostenlos und Open Source. Es gibt keine versteckten Kosten, keine Registrierung und keine Werbung.',
     },
     visualization: {
       question: 'Wie funktioniert die Audio-Visualisierung?',
       answer:
-        'Die Visualisierung analysiert in Echtzeit die Frequenzen Ihrer Musik und erstellt dynamische, visuelle Effekte. Sie können zwischen 10 verschiedenen Modi wählen und die Intensität anpassen.',
+        'Die Visualisierung analysiert die Frequenzen deiner Musik in Echtzeit und setzt sie in bewegte Grafik um. Du wählst zwischen 10 Modi und stellst die Intensität ein.',
     },
     mobile: {
       question: 'Funktioniert der Player auf Mobilgeräten?',
       answer:
-        'Ja, der Player ist vollständig responsiv und funktioniert perfekt auf Smartphones und Tablets. Alle Funktionen sind für Touch-Bedienung optimiert.',
+        'Ja, der Player passt sich an Smartphone und Tablet an, und alle Funktionen lassen sich per Touch bedienen.',
     },
     privacy: {
       question: 'Werden meine Dateien irgendwo gespeichert?',
       answer:
-        'Nein, alle Ihre Audio-Dateien bleiben lokal auf Ihrem Gerät. Es werden keine Dateien auf unsere Server hochgeladen. Der Player respektiert vollständig Ihre Privatsphäre.',
+        'Nein. Deine Audiodateien bleiben auf deinem Gerät und werden nicht auf unsere Server hochgeladen.',
     },
     upload_limit: {
       question: 'Gibt es ein Limit für die Anzahl der Musikdateien?',
       answer:
-        'Nein, es gibt keine feste Begrenzung. Sie können so viele Titel hinzufügen, wie Sie möchten. Bei sehr großen Playlists kann die Leistung jedoch von den Fähigkeiten Ihres Geräts abhängen.',
+        'Nein, es gibt keine feste Grenze. Du kannst so viele Titel hinzufügen, wie du möchtest; bei sehr großen Playlists hängt die Leistung von deinem Gerät ab.',
     },
   },
 }

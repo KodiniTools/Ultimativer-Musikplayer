@@ -10,12 +10,12 @@ export const pageMeta = {
   de: {
     title: 'MP3 Player online – Musikplayer mit Visualizer | KodiniTools',
     description:
-      'MP3 Player online und kostenlos: Musik im Browser abspielen mit 7 Visualisierungen, Playlist und Equalizer. Für MP3, WAV, FLAC, M4A, OGG. Ohne Registrierung.',
+      'MP3 Player online und kostenlos: Musik im Browser abspielen mit 10 Visualisierungen, Playlist und Equalizer. Für MP3, WAV, FLAC, M4A, OGG. Ohne Registrierung.',
   },
   en: {
     title: 'Online MP3 Player – Music Player with Visualizer | KodiniTools',
     description:
-      'Free online MP3 player: play music in your browser with 7 visualizer modes, playlist and equalizer. Supports MP3, WAV, FLAC, M4A, OGG. No sign-up required.',
+      'Free online MP3 player: play music in your browser with 10 visualizer modes, playlist and equalizer. Supports MP3, WAV, FLAC, M4A, OGG. No sign-up required.',
   },
 }
 
