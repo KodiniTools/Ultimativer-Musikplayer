@@ -29,7 +29,7 @@
             <li v-for="item in items" :key="item.label" class="shortcuts-list__row">
               <span class="shortcuts-list__label">{{ t(item.label) }}</span>
               <span class="shortcuts-list__keys">
-                <kbd v-for="key in item.keys" :key="key">{{ key }}</kbd>
+                <kbd v-for="key in item.keys" :key="key">{{ key.startsWith('shortcuts.') ? t(key) : key }}</kbd>
               </span>
             </li>
           </ul>
@@ -51,8 +51,8 @@
 
   const items = [
     { label: 'shortcuts.playPause', keys: ['Space', 'K'] },
-    { label: 'shortcuts.seek', keys: ['←', '→'] },
-    { label: 'shortcuts.volume', keys: ['↑', '↓'] },
+    { label: 'shortcuts.seek', keys: ['shortcuts.keyLeft', 'shortcuts.keyRight'] },
+    { label: 'shortcuts.volume', keys: ['shortcuts.keyUp', 'shortcuts.keyDown'] },
     { label: 'shortcuts.next', keys: ['N'] },
     { label: 'shortcuts.previous', keys: ['P'] },
     { label: 'shortcuts.mute', keys: ['M'] },

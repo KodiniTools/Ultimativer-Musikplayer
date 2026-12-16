@@ -1,4 +1,4 @@
-# 🚀 Schnellstart-Anleitung
+# Schnellstart-Anleitung
 
 ## Installation in 3 Schritten
 
@@ -19,7 +19,7 @@ npm run dev
 
 Öffnen Sie: `http://localhost:5173`
 
-## 📝 Wichtige Befehle
+## Wichtige Befehle
 
 ```bash
 # Entwicklung starten
@@ -32,7 +32,7 @@ npm run build
 npm run preview
 ```
 
-## 🎵 Erste Schritte
+## Erste Schritte
 
 1. **Audio-Dateien laden**: Klicken Sie auf "Audio auswählen" und wählen Sie MP3, WAV, FLAC oder andere Audio-Dateien
 2. **Abspielen**: Klicken Sie auf den Play-Button oder direkt auf einen Titel in der Playlist
@@ -41,15 +41,15 @@ npm run preview
 5. **Theme wechseln**: Nutzen Sie den Mond/Sonne-Button für Dark/Light Mode
 6. **Sprache ändern**: Wechseln Sie zwischen DE und EN
 
-## 🎨 Features ausprobieren
+## Features ausprobieren
 
 ### Playlist-Funktionen
 
-- ✅ Mehrere Dateien auf einmal hochladen
-- ✅ Shuffle aktivieren für zufällige Wiedergabe
-- ✅ Loop aktivieren für Endlos-Wiedergabe
-- ✅ Einzelne Titel löschen (Papierkorb-Icon)
-- ✅ Playlist leeren (Löschen-Button)
+- Mehrere Dateien auf einmal hochladen
+- Shuffle aktivieren für zufällige Wiedergabe
+- Loop aktivieren für Endlos-Wiedergabe
+- Einzelne Titel löschen (Papierkorb-Icon)
+- Playlist leeren (Löschen-Button)
 
 ### Visualizer-Modi
 
@@ -67,7 +67,7 @@ npm run preview
 - Niedrige Werte = subtile Animation
 - Hohe Werte = intensive Visualisierung
 
-## 🔧 Anpassungen
+## Anpassungen
 
 ### Farben ändern
 
@@ -97,7 +97,7 @@ Bearbeiten Sie `src/composables/useTheme.js`:
 const saved = localStorage.getItem('theme') || 'dark' // Ändern Sie 'light' zu 'dark'
 ```
 
-## 📱 Mobile Nutzung
+## Mobile Nutzung
 
 Die Anwendung ist vollständig responsiv:
 
@@ -105,14 +105,14 @@ Die Anwendung ist vollständig responsiv:
 - Optimiertes Layout für kleine Bildschirme
 - Alle Funktionen verfügbar
 
-## ⚡ Performance-Tipps
+## Performance-Tipps
 
 1. **Browser**: Nutzen Sie moderne Browser (Chrome, Firefox, Safari, Edge)
 2. **Dateigröße**: Bei sehr großen Audio-Dateien kann das Laden etwas dauern
 3. **Playlist**: Sehr große Playlists (>100 Titel) können die Performance beeinflussen
 4. **Visualizer**: Bei Performance-Problemen reduzieren Sie die Intensität
 
-## 🐛 Häufige Probleme
+## Häufige Probleme
 
 ### "Cannot find module..."
 
@@ -139,14 +139,14 @@ rm -rf node_modules/.vite
 npm run dev
 ```
 
-## 📚 Weiterführende Dokumentation
+## Weiterführende Dokumentation
 
 - [Vue.js Dokumentation](https://vuejs.org/)
 - [Pinia Dokumentation](https://pinia.vuejs.org/)
 - [Vue I18n Dokumentation](https://vue-i18n.intlify.dev/)
 - [Vite Dokumentation](https://vitejs.dev/)
 
-## 💡 Entwicklungs-Tipps
+## Entwicklungs-Tipps
 
 ### Vue DevTools installieren
 
@@ -167,6 +167,6 @@ Installieren Sie die Vue DevTools Browser-Extension für besseres Debugging:
 
 ---
 
-Viel Spaß mit dem Ultimativen Musikplayer! 🎵
+Viel Spaß mit dem Ultimativen Musikplayer!
 
-**KodiniTools** © 2024
+**KodiniTools**, Copyright 2024

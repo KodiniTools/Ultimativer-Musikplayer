@@ -35,7 +35,7 @@ const SURFACE_TOKENS = ['surface0', 'surface1', 'surface2'] as const
 const STATUS_TOKENS = ['success', 'warning', 'danger', 'info', 'link'] as const
 const AA = 4.5
 
-describe('tokens-v2.json ↔ tokens-v2.css', () => {
+describe('tokens-v2.json und tokens-v2.css', () => {
   it('definiert jedes Token mit CSS-Variable im passenden Block mit identischem Wert', () => {
     expect(withCss.length).toBeGreaterThan(80)
     const mismatches = withCss.flatMap((token) => {

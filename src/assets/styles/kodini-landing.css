@@ -179,18 +179,6 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
   border-color: var(--ds-border-strong);
 }
 
-.landing-page .feature-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-control-lg);
-  height: var(--ds-control-lg);
-  margin-bottom: var(--ds-space-3);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-2);
-  font-size: var(--ds-text-xl);
-}
-
 .landing-page .feature-card h3 {
   margin-bottom: var(--ds-space-2);
   color: var(--ds-text);
@@ -213,10 +201,6 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
   text-decoration: none;
 }
 
-.landing-page .tool-card .feature-icon {
-  color: var(--ds-accent);
-}
-
 .landing-page .tool-card p {
   flex-grow: 1;
 }
@@ -228,10 +212,6 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
   margin-top: var(--ds-space-3);
   color: var(--ds-link);
   font-size: var(--ds-text-md);
-}
-
-.landing-page .tool-card__cta i {
-  font-size: var(--ds-text-xs);
 }
 
 .landing-page .tool-card:hover .tool-card__cta {
@@ -283,12 +263,6 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
 .landing-page .faq-question:focus-visible {
   outline: none;
   box-shadow: var(--ds-focus-ring-inset);
-}
-
-.landing-page .faq-icon {
-  flex-shrink: 0;
-  color: var(--ds-text-2);
-  font-size: var(--ds-text-xl);
 }
 
 .landing-page .faq-answer {
@@ -352,4 +326,27 @@ html.kodini-player-page--landing :is(h1, h2, h3, h4, h5, h6, b, strong, th) {
   .landing-page .feature-card {
     padding: var(--ds-space-4);
   }
+}
+
+/* In drei Schritten: nummerierte Karten zwischen Funktionen und FAQ (Fläche 0),
+   die Tool-Karten stehen am Seitenende wieder auf Fläche 1 */
+.landing-page .steps {
+  padding-block: clamp(var(--ds-space-8), 5vw, var(--ds-space-16));
+}
+
+.landing-page .steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-page .step-card__number {
+  color: var(--ds-accent);
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-bold);
+}
+
+.landing-page .tools {
+  background: var(--ds-surface-1);
+  border-top: var(--ds-border-width) solid var(--ds-border);
 }

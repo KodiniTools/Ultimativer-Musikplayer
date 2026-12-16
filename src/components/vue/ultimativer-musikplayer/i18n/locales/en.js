@@ -3,40 +3,55 @@ export default {
     title: 'Ultimate Music Player',
     titleAccent: 'Ultimate',
     titleMain: 'Music Player',
-    subtitle: 'Free MP3 player with visualizer, playlist and equalizer',
-    desc: 'Experience music in a completely new way with our free music player. Equipped with advanced audio visualization, comprehensive playlist functions and modern, responsive design.',
+    subtitle: 'Play local music right in your browser',
+    desc: 'Play local MP3, WAV, FLAC or OGG files right in your browser – with your own playlist, equalizer and 10 real-time visualizations. Free, no upload and no sign-up.',
     cta: 'Start Music Player',
   },
   features: {
     title: 'Key Features',
     viz: {
       title: 'Audio Visualization',
-      desc: '10 different visualizer modes: Ribbon, Waves, Nebula, Spectrum, Orbits, Starfield, Grid, Aurora, Kaleidoscope and Particles. Adjust the intensity in real time.',
+      desc: '10 visualizer modes, from Mirror Bars and Liquid Wave to DNA Helix, Warp Tunnel, Aurora, Mandala and Sparks. Adjust the intensity in real time.',
     },
     eq: {
       title: 'Equalizer & Controls',
-      desc: 'Full control over volume, playback, forward/rewind and mute. Loop and shuffle modes for varied listening.',
+      desc: 'Shape the sound while you listen: 10-band equalizer with presets that you can switch on and off at any time. Plus volume, mute, previous/next, loop and shuffle.',
     },
     playlist: {
       title: 'Playlist Management',
-      desc: 'Load as many tracks as you want. Shuffle, loop, delete tracks and direct track selection. Supported formats: MP3, WAV, FLAC, M4A, OGG.',
+      desc: 'Load as many tracks or whole folders as you like, reorder them by drag & drop, search the playlist and jump straight to any track. Formats: MP3, WAV, FLAC, M4A, OGG.',
     },
     responsive: {
       title: 'Responsive Design',
-      desc: 'Perfectly optimized for desktop, tablet and smartphone. All functions are optimized for touch operation.',
+      desc: 'Works on desktop, tablet and smartphone. All controls also work by touch.',
     },
     theme: {
       title: 'Dark & Light Theme',
-      desc: 'Choose between an elegant dark and a light design – customizable to your preferences.',
+      desc: 'Choose between a dark and a light design.',
     },
     free: {
       title: 'Free & Private',
-      desc: 'No registration, no ads, no hidden costs. Your audio files remain local on your device.',
+      desc: 'No registration, no ads, no costs. Your audio files stay on your device.',
+    },
+  },
+  steps: {
+    title: 'Play music in three steps',
+    load: {
+      title: 'Load your music',
+      desc: 'Drag and drop single tracks or whole music folders into the player, or pick them on your device.',
+    },
+    setup: {
+      title: 'Set up playback & visualizer',
+      desc: 'Reorder your playlist, turn on shuffle or loop, adjust the equalizer and pick one of the 10 visualizer modes.',
+    },
+    listen: {
+      title: 'Listen right in your browser',
+      desc: 'Control playback and visualization intensity in real time, on desktop, tablet or smartphone.',
     },
   },
   cta: {
-    text: 'Ready to experience music in a new way?',
-    button: 'Try it now',
+    text: 'Your music, right in your browser.',
+    button: 'Open player',
   },
   nav: {
     title: 'Ultimate Music Player',
@@ -156,9 +171,13 @@ export default {
     loop: 'Toggle loop',
     shuffle: 'Toggle shuffle',
     help: 'Show this help',
+    keyLeft: 'Left arrow',
+    keyRight: 'Right arrow',
+    keyUp: 'Up arrow',
+    keyDown: 'Down arrow',
   },
   tools: {
-    title: 'More Audio Tools',
+    title: 'Matching KodiniTools for your workflow',
     cta: 'Try it now',
     converter: {
       name: 'MP3 Converter',
@@ -166,11 +185,11 @@ export default {
     },
     playlist: {
       name: 'Playlist Converter',
-      desc: 'Convert playlists between different formats and platforms.',
+      desc: 'Merge several audio files (MP3, WAV, FLAC) into one continuous audio file.',
     },
     equalizer: {
-      name: 'Equalizer',
-      desc: 'Fine-tune audio frequencies with a professional 19-band equalizer.',
+      name: '19-Band Equalizer',
+      desc: 'Adjust bass, treble and 19 frequency bands in your browser and record the result as WAV.',
     },
     visualizer: {
       name: 'Visualizer',
@@ -178,7 +197,7 @@ export default {
     },
     normalizer: {
       name: 'Audio Normalizer',
-      desc: 'Match loudness to EBU R128, for several files at once.',
+      desc: 'Match loudness to EBU R128 (LUFS), RMS or peak, right in your browser.',
     },
     cutter: {
       name: 'Audio Cutter',
@@ -190,32 +209,31 @@ export default {
     formats: {
       question: 'Which audio formats are supported?',
       answer:
-        'Our player supports all common audio formats: MP3, WAV, FLAC, M4A, OGG, AAC and WebM. Support depends on your browser, but modern browsers support almost all formats.',
+        'The player plays MP3, WAV, FLAC, M4A, OGG, AAC and WebM. What exactly works depends on your browser; current browsers support almost all of these formats.',
     },
     free: {
       question: 'Is the music player free?',
       answer:
-        'Yes, the player is completely free and open source. There are no hidden costs, no registration required and no advertising.',
+        'Yes, the player is free and open source. There are no hidden costs, no registration and no ads.',
     },
     visualization: {
       question: 'How does audio visualization work?',
       answer:
-        'The visualization analyzes the frequencies of your music in real time and creates dynamic visual effects. You can choose between 10 different modes and adjust the intensity.',
+        'The visualization analyzes the frequencies of your music in real time and turns them into moving graphics. Choose between 10 modes and adjust the intensity.',
     },
     mobile: {
       question: 'Does the player work on mobile devices?',
       answer:
-        'Yes, the player is fully responsive and works perfectly on smartphones and tablets. All functions are optimized for touch operation.',
+        'Yes, the player adapts to smartphones and tablets, and all functions can be used by touch.',
     },
     privacy: {
       question: 'Are my files stored anywhere?',
-      answer:
-        'No, all your audio files remain local on your device. No files are uploaded to our servers. The player fully respects your privacy.',
+      answer: 'No. Your audio files stay on your device and are not uploaded to our servers.',
     },
     upload_limit: {
       question: 'Is there a limit to the number of music files?',
       answer:
-        'No, there is no fixed limit. You can add as many tracks as you like. However, with very large playlists, performance may depend on the capabilities of your device.',
+        'No, there is no fixed limit. Add as many tracks as you like; with very large playlists, performance depends on your device.',
     },
   },
 }

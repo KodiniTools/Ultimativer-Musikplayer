@@ -31,7 +31,7 @@ describe('withoutSourceParam', () => {
       '/ultimativer-musikplayer/app/?lang=de#top',
     ],
     ['https://kodinitools.com/ultimativer-musikplayer/app/', '/ultimativer-musikplayer/app/'],
-  ])('%s → %s', (href, expected) => {
+  ])('%s ergibt %s', (href, expected) => {
     expect(withoutSourceParam(href)).toBe(expected)
   })
 })

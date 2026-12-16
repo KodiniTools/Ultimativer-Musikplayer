@@ -2,7 +2,7 @@
 
 Eine moderne Vue.js-Anwendung für einen professionellen Audio-Player mit Visualisierung.
 
-## 🎵 Features
+## Features
 
 - **Audio-Visualisierung**: 7 verschiedene Visualizer-Modi (Ribbon, Waves, Nebula, Spectrum, Orbits, Starfield, Grid)
 - **Playlist-Management**: Drag & Drop, Shuffle, Loop, Vor/Zurück Navigation
@@ -12,7 +12,7 @@ Eine moderne Vue.js-Anwendung für einen professionellen Audio-Player mit Visual
 - **Mehrsprachigkeit**: Deutsch und Englisch
 - **Kostenlos & Open Source**: Keine Registrierung erforderlich
 
-## 🚀 Installation
+## Installation
 
 ### Voraussetzungen
 
@@ -45,7 +45,7 @@ npm run build
 npm run preview
 ```
 
-## 📁 Projektstruktur
+## Projektstruktur
 
 ```
 music-player-vue/
@@ -86,7 +86,7 @@ music-player-vue/
 └── README.md                     # Diese Datei
 ```
 
-## 🎨 Architektur
+## Architektur
 
 ### Vue 3 Composition API
 
@@ -117,7 +117,7 @@ Mehrsprachigkeit wird über Vue I18n realisiert mit:
 - Englisch
 - LocalStorage-Persistierung
 
-## 🎯 Verwendung
+## Verwendung
 
 ### Audio-Dateien laden
 
@@ -141,7 +141,7 @@ Mehrsprachigkeit wird über Vue I18n realisiert mit:
 - **Leertaste**: Play/Pause
 - **Pfeil rechts/links**: Im Progress-Bar spulen
 
-## 🔧 Anpassungen
+## Anpassungen
 
 ### Theme anpassen
 
@@ -167,7 +167,7 @@ Bearbeiten Sie die CSS-Variablen in `src/assets/styles/main.css`:
 2. Erweitern Sie den Switch-Case in der `draw()`-Methode
 3. Fügen Sie die Option in `VisualizerControls.vue` hinzu
 
-## 📦 Dependencies
+## Dependencies
 
 ### Production
 
@@ -180,18 +180,18 @@ Bearbeiten Sie die CSS-Variablen in `src/assets/styles/main.css`:
 - **@vitejs/plugin-vue**: ^5.0.0 - Vite Vue Plugin
 - **vite**: ^5.0.0 - Build Tool
 
-## 🌐 Browser-Kompatibilität
+## Browser-Kompatibilität
 
-- Chrome/Edge: ✅ Vollständig unterstützt
-- Firefox: ✅ Vollständig unterstützt
-- Safari: ✅ Vollständig unterstützt
-- Opera: ✅ Vollständig unterstützt
+- Chrome/Edge: vollständig unterstützt
+- Firefox: vollständig unterstützt
+- Safari: vollständig unterstützt
+- Opera: vollständig unterstützt
 
-## 📝 Lizenz
+## Lizenz
 
 Open Source - Frei verwendbar
 
-## 👨‍💻 Entwicklung
+## Entwicklung
 
 ### Code-Struktur
 
@@ -207,7 +207,7 @@ Open Source - Frei verwendbar
 - Props und Emits sind klar definiert
 - Accessibility (ARIA-Labels, Keyboard-Support)
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Audio spielt nicht ab
 
@@ -224,7 +224,7 @@ Open Source - Frei verwendbar
 - Führen Sie `npm install` erneut aus
 - Löschen Sie den `node_modules` Ordner und installieren Sie neu
 
-## 📞 Support
+## Support
 
 Bei Fragen oder Problemen erstellen Sie bitte ein Issue auf GitHub oder kontaktieren Sie uns über die Website.
 
