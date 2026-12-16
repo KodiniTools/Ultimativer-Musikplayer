@@ -171,10 +171,6 @@ export default {
     loop: 'Toggle loop',
     shuffle: 'Toggle shuffle',
     help: 'Show this help',
-    keyLeft: 'Left arrow',
-    keyRight: 'Right arrow',
-    keyUp: 'Up arrow',
-    keyDown: 'Down arrow',
   },
   tools: {
     title: 'Matching KodiniTools for your workflow',

@@ -96,7 +96,7 @@
   const minDb = EQ_MIN_DB
   const maxDb = EQ_MAX_DB
 
-  /** Füllstand der Schiene von unten bis zum Regler, z. B. 0 dB ergibt '50%'. */
+  /** Füllstand der Schiene von unten bis zum Regler, z. B. 0 dB → '50%'. */
   const fillPercent = (db) => `${((db - minDb) / (maxDb - minDb)) * 100}%`
 
   const formatGain = (db) => `${db > 0 ? '+' : ''}${db}`

@@ -171,10 +171,6 @@ export default {
     loop: 'Wiederholung an/aus',
     shuffle: 'Zufallswiedergabe an/aus',
     help: 'Diese Hilfe anzeigen',
-    keyLeft: 'Pfeil links',
-    keyRight: 'Pfeil rechts',
-    keyUp: 'Pfeil hoch',
-    keyDown: 'Pfeil runter',
   },
   tools: {
     title: 'Passende KodiniTools für deinen Workflow',

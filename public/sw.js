@@ -1,4 +1,4 @@
-// Kodini Tools Service Worker v2 - Sony 80s Retro PWA Ready!
+// 🎵 Kodini Tools Service Worker v2 - Sony 80s Retro PWA Ready! 🖼️
 const CACHE_VERSION = 'kodini-tools-v2';
 const BASE_PATH = '/ultimativer-musikplayer/';
 
@@ -14,36 +14,36 @@ const STATIC_ASSETS = [
 
 // Installation: Cache erstellen
 self.addEventListener('install', (event) => {
-  console.log('Kodini Tools SW: Installation gestartet');
+  console.log('🚀 Kodini Tools SW: Installation gestartet');
   
   event.waitUntil(
     caches.open(CACHE_VERSION)
       .then((cache) => {
-        console.log('Kodini Tools SW: Cache geöffnet');
+        console.log('📦 Kodini Tools SW: Cache geöffnet');
         // Versuche Assets zu cachen, aber fehle nicht wenn einzelne nicht verfügbar sind
         return Promise.allSettled(
           STATIC_ASSETS.map(url => 
             cache.add(url).catch(err => {
-              console.warn(`Konnte ${url} nicht cachen:`, err);
+              console.warn(`⚠️ Konnte ${url} nicht cachen:`, err);
               return null;
             })
           )
         );
       })
       .then(() => {
-        console.log('Kodini Tools SW: Installation erfolgreich');
+        console.log('✅ Kodini Tools SW: Installation erfolgreich');
         // Sofort aktivieren
         return self.skipWaiting();
       })
       .catch((error) => {
-        console.error('Kodini Tools SW: Installation fehlgeschlagen', error);
+        console.error('❌ Kodini Tools SW: Installation fehlgeschlagen', error);
       })
   );
 });
 
 // Aktivierung: Alte Caches löschen
 self.addEventListener('activate', (event) => {
-  console.log('Kodini Tools SW: Aktivierung gestartet');
+  console.log('🔄 Kodini Tools SW: Aktivierung gestartet');
   
   event.waitUntil(
     caches.keys()
@@ -52,13 +52,13 @@ self.addEventListener('activate', (event) => {
           cacheNames
             .filter((cacheName) => cacheName !== CACHE_VERSION)
             .map((cacheName) => {
-              console.log('Kodini Tools SW: Lösche alten Cache:', cacheName);
+              console.log('🗑️ Kodini Tools SW: Lösche alten Cache:', cacheName);
               return caches.delete(cacheName);
             })
         );
       })
       .then(() => {
-        console.log('Kodini Tools SW: Aktivierung erfolgreich');
+        console.log('✅ Kodini Tools SW: Aktivierung erfolgreich');
         // Übernehme sofort die Kontrolle über alle Clients
         return self.clients.claim();
       })
@@ -119,7 +119,7 @@ self.addEventListener('fetch', (event) => {
             return response;
           })
           .catch((error) => {
-            console.error('Fetch fehlgeschlagen:', error);
+            console.error('❌ Fetch fehlgeschlagen:', error);
             // Hier könnte eine Offline-Seite zurückgegeben werden
             return new Response('Offline - Bitte Internetverbindung prüfen', {
               status: 503,
@@ -142,10 +142,10 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'CLEAR_CACHE') {
     event.waitUntil(
       caches.delete(CACHE_VERSION).then(() => {
-        console.log('Cache geleert');
+        console.log('🗑️ Cache geleert');
       })
     );
   }
 });
 
-console.log('Kodini Tools Service Worker geladen v2 - Sony 80s Retro PWA Ready!');
+console.log('🎵 Kodini Tools Service Worker geladen v2 - Sony 80s Retro PWA Ready! 🖼️');

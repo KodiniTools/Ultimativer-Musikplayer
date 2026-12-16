@@ -14,7 +14,7 @@ export type RadiusTokenV2Name = keyof typeof tokens.radius
 /** Die kompletten v2-Tokens, Struktur siehe tokens-v2.json. */
 export const designTokensV2 = tokens
 
-/** Farbwert eines v2-Tokens für ein Theme, z. B. colorTokenV2('dark', 'accent') ergibt '#d4a843'. */
+/** Farbwert eines v2-Tokens für ein Theme, z. B. colorTokenV2('dark', 'accent') → '#d4a843'. */
 export function colorTokenV2(theme: ThemeName, name: ColorTokenV2Name): string {
   return tokens.color[theme][name].$value
 }
@@ -29,12 +29,12 @@ export function themeColorsV2(theme: ThemeName): Readonly<Record<ColorTokenV2Nam
   return result
 }
 
-/** CSS-Variablenname eines v2-Farb-Tokens, z. B. colorCssVarV2('accent') ergibt '--ds-accent'. */
+/** CSS-Variablenname eines v2-Farb-Tokens, z. B. colorCssVarV2('accent') → '--ds-accent'. */
 export function colorCssVarV2(name: ColorTokenV2Name): string {
   return tokens.color.dark[name].$extensions.css
 }
 
-/** var()-Ausdruck mit optionalem Fallback: cssVarV2('text2') ergibt 'var(--ds-text-2)'. */
+/** var()-Ausdruck mit optionalem Fallback: cssVarV2('text2') → 'var(--ds-text-2)'. */
 export function cssVarV2(name: ColorTokenV2Name, fallback?: string): string {
   const variable = colorCssVarV2(name)
   return fallback === undefined ? `var(${variable})` : `var(${variable}, ${fallback})`

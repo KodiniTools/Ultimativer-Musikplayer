@@ -13,7 +13,7 @@ Radien, Schrift und Bewegung. Werte werden im Playlist Generator gepflegt und hi
 | `tokens-v2.css`               | **Laufzeit-Quelle.** CSS Custom Properties `--ds-*`, Dark auf `:root`, Light auf `.light-theme` und `:root[data-theme='light']`. |
 | `tokens-v2.json`              | Maschinenlesbare Fassung (W3C-Design-Tokens-nah), `$extensions.css` nennt die Variable.                                          |
 | `tokens-v2.ts`                | Typisierter Zugriff, z. B. `themeColorsV2('light').surface0` für `meta[theme-color]`.                                            |
-| `__tests__/tokens-v2.spec.ts` | Konsistenz JSON und CSS, Light-Spiegelung, Namespace, Einbindung in `main.css`, Kontrast-Audit.                                    |
+| `__tests__/tokens-v2.spec.ts` | Konsistenz JSON ↔ CSS, Light-Spiegelung, Namespace, Einbindung in `main.css`, Kontrast-Audit.                                    |
 | `__tests__/tokenTestUtils.ts` | CSS-Block-Parser, Token-Walker, Kontrastberechnung.                                                                              |
 
 `src/assets/styles/main.css` importiert `tokens-v2.css` als erste Regel und lädt **Supreme** in 400,
