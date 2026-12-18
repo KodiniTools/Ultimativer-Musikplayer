@@ -61,3 +61,14 @@ describe('Landingpage-Inhalt', () => {
       expect(de.features.viz.desc).toContain(name)
   })
 })
+
+describe('Landingpage: Alt-Text des Hero-Bildes', () => {
+  it('beschreibt das Bild in DE und EN und wird beim Sprachwechsel übernommen', () => {
+    expect(de.hero.imageAlt).toMatch(/Kopfhörern/)
+    expect(en.hero.imageAlt).toMatch(/headphones/)
+    expect(page).toMatch(/class="hero-image"[\s\S]*?alt=\{t\.hero\.imageAlt\}/)
+    expect(page).toContain('data-i18n-alt="hero.imageAlt"')
+    expect(page).toContain("querySelectorAll('[data-i18n-alt]')")
+    expect(page).not.toMatch(/class="hero-image"[\s\S]*?alt=""/)
+  })
+})

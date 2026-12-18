@@ -100,7 +100,8 @@ const t = de
             sizes="(min-width: 1200px) 576px, (min-width: 761px) 50vw, 94vw"
             width="1120"
             height="630"
-            alt=""
+            alt={t.hero.imageAlt}
+            data-i18n-alt="hero.imageAlt"
             fetchpriority="high"
           />
         </figure>
@@ -277,6 +278,11 @@ const t = de
           var key = elements[i].getAttribute('data-i18n')
           var val = get(strings, key)
           if (val) elements[i].textContent = val
+        }
+        var alts = document.querySelectorAll('[data-i18n-alt]')
+        for (var j = 0; j < alts.length; j++) {
+          var alt = get(strings, alts[j].getAttribute('data-i18n-alt'))
+          if (alt) alts[j].setAttribute('alt', alt)
         }
         applyHead(lang)
       }

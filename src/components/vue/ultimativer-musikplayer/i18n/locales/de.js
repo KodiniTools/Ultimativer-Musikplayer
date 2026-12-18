@@ -6,6 +6,7 @@ export default {
     subtitle: 'Lokale Musik direkt im Browser abspielen',
     desc: 'Spiele lokale MP3-, WAV-, FLAC- oder OGG-Dateien direkt im Browser ab – mit eigener Playlist, Equalizer und 10 Echtzeit-Visualisierungen. Kostenlos, ohne Upload und ohne Anmeldung.',
     cta: 'Musikplayer jetzt starten',
+    imageAlt: 'Junger Mann mit Kopfhörern, der lächelnd zur Musik tanzt',
   },
   features: {
     title: 'Hauptfunktionen',

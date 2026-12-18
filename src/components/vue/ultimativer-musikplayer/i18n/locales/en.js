@@ -6,6 +6,7 @@ export default {
     subtitle: 'Play local music right in your browser',
     desc: 'Play local MP3, WAV, FLAC or OGG files right in your browser – with your own playlist, equalizer and 10 real-time visualizations. Free, no upload and no sign-up.',
     cta: 'Start Music Player',
+    imageAlt: 'Young man with headphones smiling and dancing to music',
   },
   features: {
     title: 'Key Features',
